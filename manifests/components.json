@@ -1,0 +1,239 @@
+{
+  "v": 1,
+  "components": {
+    "attribution": {
+      "id": "attribution",
+      "name": "Attribution",
+      "docgen": {
+        "$ref": "../services/core/docgen/attribution.json#/components/attribution"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/attribution.json#/components/attribution"
+      }
+    },
+    "circle": {
+      "id": "circle",
+      "name": "Circle",
+      "docgen": {
+        "$ref": "../services/core/docgen/circle.json#/components/circle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/circle.json#/components/circle"
+      }
+    },
+    "control": {
+      "id": "control",
+      "name": "Control",
+      "docgen": {
+        "$ref": "../services/core/docgen/control.json#/components/control"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/control.json#/components/control"
+      }
+    },
+    "divicon": {
+      "id": "divicon",
+      "name": "DivIcon",
+      "docgen": {
+        "$ref": "../services/core/docgen/divicon.json#/components/divicon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/divicon.json#/components/divicon"
+      }
+    },
+    "featuregroup": {
+      "id": "featuregroup",
+      "name": "FeatureGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/featuregroup.json#/components/featuregroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/featuregroup.json#/components/featuregroup"
+      }
+    },
+    "geojson": {
+      "id": "geojson",
+      "name": "GeoJson",
+      "docgen": {
+        "$ref": "../services/core/docgen/geojson.json#/components/geojson"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/geojson.json#/components/geojson"
+      }
+    },
+    "icon": {
+      "id": "icon",
+      "name": "Icon",
+      "docgen": {
+        "$ref": "../services/core/docgen/icon.json#/components/icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/icon.json#/components/icon"
+      }
+    },
+    "imageoverlay": {
+      "id": "imageoverlay",
+      "name": "ImageOverlay",
+      "docgen": {
+        "$ref": "../services/core/docgen/imageoverlay.json#/components/imageoverlay"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/imageoverlay.json#/components/imageoverlay"
+      }
+    },
+    "layergroup": {
+      "id": "layergroup",
+      "name": "LayerGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/layergroup.json#/components/layergroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layergroup.json#/components/layergroup"
+      }
+    },
+    "layers": {
+      "id": "layers",
+      "name": "Layers",
+      "docgen": {
+        "$ref": "../services/core/docgen/layers.json#/components/layers"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layers.json#/components/layers"
+      }
+    },
+    "map": {
+      "id": "map",
+      "name": "Map",
+      "docgen": {
+        "$ref": "../services/core/docgen/map.json#/components/map"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/map.json#/components/map"
+      }
+    },
+    "marker": {
+      "id": "marker",
+      "name": "Marker",
+      "docgen": {
+        "$ref": "../services/core/docgen/marker.json#/components/marker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/marker.json#/components/marker"
+      }
+    },
+    "polygon": {
+      "id": "polygon",
+      "name": "Polygon",
+      "docgen": {
+        "$ref": "../services/core/docgen/polygon.json#/components/polygon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/polygon.json#/components/polygon"
+      }
+    },
+    "polyline": {
+      "id": "polyline",
+      "name": "Polyline",
+      "docgen": {
+        "$ref": "../services/core/docgen/polyline.json#/components/polyline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/polyline.json#/components/polyline"
+      }
+    },
+    "popup": {
+      "id": "popup",
+      "name": "Popup",
+      "docgen": {
+        "$ref": "../services/core/docgen/popup.json#/components/popup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/popup.json#/components/popup"
+      }
+    },
+    "rectangle": {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "docgen": {
+        "$ref": "../services/core/docgen/rectangle.json#/components/rectangle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/rectangle.json#/components/rectangle"
+      }
+    },
+    "scale": {
+      "id": "scale",
+      "name": "Scale",
+      "docgen": {
+        "$ref": "../services/core/docgen/scale.json#/components/scale"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/scale.json#/components/scale"
+      }
+    },
+    "svgoverlay": {
+      "id": "svgoverlay",
+      "name": "SvgOverlay",
+      "docgen": {
+        "$ref": "../services/core/docgen/svgoverlay.json#/components/svgoverlay"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/svgoverlay.json#/components/svgoverlay"
+      }
+    },
+    "tilelayer": {
+      "id": "tilelayer",
+      "name": "TileLayer",
+      "docgen": {
+        "$ref": "../services/core/docgen/tilelayer.json#/components/tilelayer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tilelayer.json#/components/tilelayer"
+      }
+    },
+    "tooltip": {
+      "id": "tooltip",
+      "name": "ToolTip",
+      "docgen": {
+        "$ref": "../services/core/docgen/tooltip.json#/components/tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tooltip.json#/components/tooltip"
+      }
+    },
+    "videooverlay": {
+      "id": "videooverlay",
+      "name": "VideoOverlay",
+      "docgen": {
+        "$ref": "../services/core/docgen/videooverlay.json#/components/videooverlay"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/videooverlay.json#/components/videooverlay"
+      }
+    },
+    "views": {
+      "id": "views",
+      "name": "MapCanvas",
+      "docgen": {
+        "$ref": "../services/core/docgen/views.json#/components/views"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/views.json#/components/views"
+      }
+    },
+    "zoom": {
+      "id": "zoom",
+      "name": "Zoom",
+      "docgen": {
+        "$ref": "../services/core/docgen/zoom.json#/components/zoom"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/zoom.json#/components/zoom"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "svelte2tsx",
+    "durationMs": 0
+  }
+}

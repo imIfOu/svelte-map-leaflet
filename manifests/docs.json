@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "docs": {
+    "stories-introduction--docs": {
+      "id": "stories-introduction--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/stories-introduction--docs.json#/components/stories-introduction--docs/docs/stories-introduction--docs"
+      },
+      "title": "stories/Introduction",
+      "summary": "# svelte-map-leaflet Leaflet maps as reactive Svelte 5 components. ## Usage ```svelte cons..."
+    }
+  }
+}

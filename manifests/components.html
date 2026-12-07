@@ -1,0 +1,3754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">23 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">23/23 infos</a><span class="filter-pill ok" aria-disabled="true">47 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>svelte2tsx</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="attribution"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Attribution">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Attribution</h2>
+      <div class="badges">
+        <label for="c-0-attribution-props" class="badge ok as-toggle">API description</label>
+        <label for="c-0-attribution-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-0-attribution-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Attribution.stories.svelte">attribution · ./src/stories/Attribution.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-attribution-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-attribution-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-attribution-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Attribution } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type AttributionProps = {
+  prefix?: string = &quot;Leaflet&quot;;
+  position?: string = &quot;bottomright&quot;;
+  options?: Record&lt;string, any&gt; = {};
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Attribution } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas mapOptions={{ attributionControl: false }}&gt;
+	&lt;Attribution position=&quot;bottomright&quot; prefix=&quot;Leaflet&quot; /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Custom Prefix</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Attribution } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas mapOptions={{ attributionControl: false }}&gt;
+	&lt;Attribution position=&quot;bottomright&quot; prefix=&quot;svelte-map-leaflet&quot; /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="circle"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Circle">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Circle</h2>
+      <div class="badges">
+        <label for="c-1-circle-props" class="badge ok as-toggle">API description</label>
+        <label for="c-1-circle-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-1-circle-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Circle.stories.svelte">circle · ./src/stories/Circle.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-circle-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-circle-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-circle-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Circle } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type CircleProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  latLng?: any[] = [0, 0];
+  radius?: number = 10;
+  style?: Record&lt;string, any&gt; = {};
+  options?: Record&lt;string, any&gt; = {};
+  marker?: boolean = false;
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Geographic Circle</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Circle } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Circle
+		latLng={[48.8566, 2.3522]}
+		radius={500}
+		style={{ color: &#39;#3388ff&#39;, fillColor: &#39;#3388ff&#39;, fillOpacity: 0.2 }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Circle Marker (fixed pixel radius)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Circle } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Circle
+		latLng={[48.8566, 2.3522]}
+		radius={20}
+		marker={true}
+		style={{ color: &#39;#3388ff&#39;, fillColor: &#39;#3388ff&#39;, fillOpacity: 0.2 }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="control"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Control">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Control</h2>
+      <div class="badges">
+        <label for="c-2-control-props" class="badge ok as-toggle">API description</label>
+        <label for="c-2-control-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-2-control-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Control.stories.svelte">control · ./src/stories/Control.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-control-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-control-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-control-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Control } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type ControlProps = {
+  position?: string = &quot;topright&quot;;
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Custom Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Control } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas&gt;
+	&lt;Control position=&quot;topright&quot;&gt;
+		&lt;div
+			style=&quot;background: white; border: 1px solid #999; border-radius: 4px; padding: 6px 10px; font-size: 14px;&quot;
+		&gt;
+			Custom control
+		&lt;/div&gt;
+	&lt;/Control&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Bottom Left</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Control } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas&gt;
+	&lt;Control position=&quot;bottomleft&quot;&gt;
+		&lt;div
+			style=&quot;background: white; border: 1px solid #999; border-radius: 4px; padding: 6px 10px; font-size: 14px;&quot;
+		&gt;
+			Hello from the corner
+		&lt;/div&gt;
+	&lt;/Control&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="divicon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DivIcon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DivIcon</h2>
+      <div class="badges">
+        <label for="c-3-divicon-props" class="badge ok as-toggle">API description</label>
+        <label for="c-3-divicon-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-3-divicon-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/DivIcon.stories.svelte">divicon · ./src/stories/DivIcon.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-divicon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-divicon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-divicon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { DivIcon } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type DivIconProps = {
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Text Label</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, DivIcon } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;DivIcon options={{ className: &#39;&#39; }}&gt;
+			&lt;span
+				style=&quot;background: white; border: 1px solid #333; border-radius: 4px; padding: 2px 6px; font-size: 14px; white-space: nowrap;&quot;
+			&gt;
+				📍 Paris
+			&lt;/span&gt;
+		&lt;/DivIcon&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Coloured Badge</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, DivIcon } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;DivIcon options={{ className: &#39;&#39; }}&gt;
+			&lt;span
+				style=&quot;display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #d33; color: white; font-weight: bold;&quot;
+			&gt;
+				42
+			&lt;/span&gt;
+		&lt;/DivIcon&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="featuregroup"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="FeatureGroup">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> FeatureGroup</h2>
+      <div class="badges">
+        <label for="c-4-featuregroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-4-featuregroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-4-featuregroup-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/FeatureGroup.stories.svelte">featuregroup · ./src/stories/FeatureGroup.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-featuregroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-featuregroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-featuregroup-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { FeatureGroup } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type FeatureGroupProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  zIndex?: number = 1;
+  style?: Record&lt;string, any&gt; = {};
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Markers and Circle</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { FeatureGroup, Marker, Circle } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_SPOTS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas zoom={12}&gt;
+	&lt;FeatureGroup style={{ color: &#39;#3388ff&#39; }}&gt;
+		{#each PARIS_SPOTS as spot (spot.name)}
+			&lt;Marker latLng={spot.latLng} /&gt;
+		{/each}
+		&lt;Circle latLng={[48.8566, 2.3522]} radius={800} /&gt;
+	&lt;/FeatureGroup&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="geojson"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="GeoJson">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> GeoJson</h2>
+      <div class="badges">
+        <label for="c-5-geojson-props" class="badge ok as-toggle">API description</label>
+        <label for="c-5-geojson-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-5-geojson-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/GeoJson.stories.svelte">geojson · ./src/stories/GeoJson.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-geojson-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-geojson-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-geojson-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { GeoJson } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type GeoJsonProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  data?: any[] = [];
+  zIndex?: number = 1;
+  style?: Record&lt;string, any&gt; = {};
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Paris Landmarks</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { GeoJson } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_GEOJSON } from &#39;./data.js&#39;;
+
+  const POINTS_ONLY = {
+  	type: &#39;FeatureCollection&#39;,
+  	features: PARIS_GEOJSON.features.filter((f) =&gt; f.geometry.type === &#39;Point&#39;)
+  };
+&lt;/script&gt;
+
+&lt;MapCanvas zoom={12}&gt;
+	&lt;GeoJson
+		data={true ? PARIS_GEOJSON : POINTS_ONLY}
+		style={{ color: &#39;#3388ff&#39; }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Points Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { GeoJson } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_GEOJSON } from &#39;./data.js&#39;;
+
+  const POINTS_ONLY = {
+  	type: &#39;FeatureCollection&#39;,
+  	features: PARIS_GEOJSON.features.filter((f) =&gt; f.geometry.type === &#39;Point&#39;)
+  };
+&lt;/script&gt;
+
+&lt;MapCanvas zoom={12}&gt;
+	&lt;GeoJson
+		data={false ? PARIS_GEOJSON : POINTS_ONLY}
+		style={{ color: &#39;#3388ff&#39; }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Icon</h2>
+      <div class="badges">
+        <label for="c-6-icon-props" class="badge ok as-toggle">API description</label>
+        <label for="c-6-icon-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-6-icon-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Icon.stories.svelte">icon · ./src/stories/Icon.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-icon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Icon } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type IconProps = {
+  options?: Record&lt;string, any&gt; = {};
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Custom Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, Icon } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;Icon
+			options={{
+				iconUrl: &#39;https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png&#39;,
+				iconSize: [25, 41],
+				iconAnchor: [25 / 2, 41],
+				popupAnchor: [1, -41 + 7]
+			}}
+		/&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Large Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, Icon } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;Icon
+			options={{
+				iconUrl: &#39;https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png&#39;,
+				iconSize: [50, 82],
+				iconAnchor: [50 / 2, 82],
+				popupAnchor: [1, -82 + 7]
+			}}
+		/&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="imageoverlay"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ImageOverlay">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ImageOverlay</h2>
+      <div class="badges">
+        <label for="c-7-imageoverlay-props" class="badge ok as-toggle">API description</label>
+        <label for="c-7-imageoverlay-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-7-imageoverlay-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/ImageOverlay.stories.svelte">imageoverlay · ./src/stories/ImageOverlay.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-imageoverlay-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-imageoverlay-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-imageoverlay-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ImageOverlay } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type ImageOverlayProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  url: any;
+  bounds?: any[] = [];
+  zIndex?: number = 1;
+  opacity?: number = 1;
+  options?: Record&lt;string, any&gt; = {};
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Over Paris</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { ImageOverlay } from &#39;svelte-map-leaflet&#39;;
+  import { SAMPLE_IMAGE_URL, PARIS_BOUNDS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas zoom={12}&gt;
+	&lt;ImageOverlay url={SAMPLE_IMAGE_URL} bounds={PARIS_BOUNDS} opacity={1} /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="layergroup"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="LayerGroup">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> LayerGroup</h2>
+      <div class="badges">
+        <label for="c-8-layergroup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-8-layergroup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-8-layergroup-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/LayerGroup.stories.svelte">layergroup · ./src/stories/LayerGroup.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-layergroup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-layergroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-layergroup-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { LayerGroup } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type LayerGroupProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  zIndex?: number = 1;
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Paris Landmarks</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { LayerGroup, Marker, Popup } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_SPOTS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas zoom={12}&gt;
+	&lt;LayerGroup zIndex={1}&gt;
+		{#each PARIS_SPOTS as spot (spot.name)}
+			&lt;Marker latLng={spot.latLng}&gt;
+				&lt;Popup&gt;{spot.name}&lt;/Popup&gt;
+			&lt;/Marker&gt;
+		{/each}
+	&lt;/LayerGroup&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="layers"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Layers">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Layers</h2>
+      <div class="badges">
+        <label for="c-9-layers-props" class="badge ok as-toggle">API description</label>
+        <label for="c-9-layers-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-9-layers-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Layers.stories.svelte">layers · ./src/stories/Layers.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-9-layers-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-layers-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-layers-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Layers } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type LayersProps = {
+  position?: string = &quot;topright&quot;;
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Base Layers and Overlay</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Layers, BaseLayer, TileLayer, Overlay, LayerGroup, Marker } from &#39;svelte-map-leaflet&#39;;
+  import { OSM_URL, CARTODB_LIGHT_URL, CARTODB_DARK_URL } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas tileUrl=&quot;&quot; mapOptions={{ zoomControl: false }}&gt;
+	&lt;Layers position=&quot;topright&quot; options={{ collapsed: true }}&gt;
+		&lt;BaseLayer&gt;
+			&lt;TileLayer name=&quot;OpenStreetMap&quot; url={OSM_URL} /&gt;
+		&lt;/BaseLayer&gt;
+		&lt;BaseLayer&gt;
+			&lt;TileLayer name=&quot;CartoDB Light&quot; url={CARTODB_LIGHT_URL} /&gt;
+		&lt;/BaseLayer&gt;
+		&lt;BaseLayer&gt;
+			&lt;TileLayer name=&quot;CartoDB Dark&quot; url={CARTODB_DARK_URL} /&gt;
+		&lt;/BaseLayer&gt;
+		&lt;Overlay&gt;
+			&lt;LayerGroup name=&quot;Markers&quot;&gt;
+				&lt;Marker latLng={[48.8566, 2.3522]} /&gt;
+				&lt;Marker latLng={[48.8584, 2.2945]} /&gt;
+			&lt;/LayerGroup&gt;
+		&lt;/Overlay&gt;
+	&lt;/Layers&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Expanded</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Layers, BaseLayer, TileLayer, Overlay, LayerGroup, Marker } from &#39;svelte-map-leaflet&#39;;
+  import { OSM_URL, CARTODB_LIGHT_URL } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas tileUrl=&quot;&quot; mapOptions={{ zoomControl: false }}&gt;
+	&lt;Layers position=&quot;topright&quot; options={{ collapsed: false }}&gt;
+		&lt;BaseLayer&gt;
+			&lt;TileLayer name=&quot;OpenStreetMap&quot; url={OSM_URL} /&gt;
+		&lt;/BaseLayer&gt;
+		&lt;BaseLayer&gt;
+			&lt;TileLayer name=&quot;CartoDB Light&quot; url={CARTODB_LIGHT_URL} /&gt;
+		&lt;/BaseLayer&gt;
+		&lt;Overlay&gt;
+			&lt;LayerGroup name=&quot;Markers&quot;&gt;
+				&lt;Marker latLng={[48.8566, 2.3522]} /&gt;
+			&lt;/LayerGroup&gt;
+		&lt;/Overlay&gt;
+	&lt;/Layers&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="map"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Map">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Map</h2>
+      <div class="badges">
+        <label for="c-10-map-props" class="badge ok as-toggle">API description</label>
+        <label for="c-10-map-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-10-map-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Map.stories.svelte">map · ./src/stories/Map.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-10-map-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-map-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-map-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Map } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type MapProps = {
+  options?: Record&lt;string, any&gt; = {};
+  events?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Paris</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { Map, TileLayer } from &#39;svelte-map-leaflet&#39;;
+  import { OSM_URL } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;div style=&quot;height: 400px; width: 100%;&quot;&gt;
+	&lt;Map
+		options={{
+			center: [48.8566, 2.3522],
+			zoom: 12,
+			zoomControl: true,
+			scrollWheelZoom: true,
+			dragging: true
+		}}
+	&gt;
+		&lt;TileLayer url={OSM_URL} /&gt;
+	&lt;/Map&gt;
+&lt;/div&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Lille</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { Map, TileLayer } from &#39;svelte-map-leaflet&#39;;
+  import { OSM_URL } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;div style=&quot;height: 400px; width: 100%;&quot;&gt;
+	&lt;Map
+		options={{
+			center: [50.6292, 3.0573],
+			zoom: 13,
+			zoomControl: true,
+			scrollWheelZoom: true,
+			dragging: true
+		}}
+	&gt;
+		&lt;TileLayer url={OSM_URL} /&gt;
+	&lt;/Map&gt;
+&lt;/div&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">No Tile Layer</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { Map } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;div style=&quot;height: 400px; width: 100%; background: #aad3df;&quot;&gt;
+	&lt;Map
+		options={{
+			center: [48.8566, 2.3522],
+			zoom: 12,
+			zoomControl: true,
+			scrollWheelZoom: true,
+			dragging: true
+		}}
+	/&gt;
+&lt;/div&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="views"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="MapCanvas">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> MapCanvas</h2>
+      <div class="badges">
+        <label for="c-11-views-props" class="badge ok as-toggle">API description</label>
+        <label for="c-11-views-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-11-views-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Views.stories.svelte">views · ./src/stories/Views.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-11-views-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-views-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-11-views-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { MapCanvas } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type MapCanvasProps = {
+  latitude?: number = 48.8566;
+  longitude?: number = 2.3522;
+  zoom?: number = 12;
+  tileUrl?: &quot;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&quot; = &quot;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&quot;;
+  mapOptions?: Record&lt;string, any&gt; = {};
+  height?: string = &quot;400px&quot;;
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Basic Map</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12} /&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Markers and Popups</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, Popup, ToolTip } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_SPOTS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	{#each PARIS_SPOTS as spot (spot.name)}
+		&lt;Marker latLng={spot.latLng}&gt;
+			&lt;Popup&gt;{spot.name}&lt;/Popup&gt;
+			&lt;ToolTip&gt;{spot.name}&lt;/ToolTip&gt;
+		&lt;/Marker&gt;
+	{/each}
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Layers Control</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import {
+    Layers,
+    BaseLayer,
+    TileLayer,
+    Overlay,
+    LayerGroup,
+    Marker,
+    Zoom,
+    Scale,
+    Attribution,
+  } from &#39;svelte-map-leaflet&#39;;
+  import { OSM_URL, CARTODB_LIGHT_URL, PARIS_SPOTS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas
+	latitude={48.8566}
+	longitude={2.3522}
+	zoom={12}
+	tileUrl=&quot;&quot;
+	mapOptions={{ zoomControl: false }}
+&gt;
+	&lt;Layers&gt;
+		&lt;BaseLayer&gt;
+			&lt;TileLayer name=&quot;OpenStreetMap&quot; url={OSM_URL} /&gt;
+		&lt;/BaseLayer&gt;
+		&lt;BaseLayer&gt;
+			&lt;TileLayer name=&quot;CartoDB Light&quot; url={CARTODB_LIGHT_URL} /&gt;
+		&lt;/BaseLayer&gt;
+		&lt;Overlay&gt;
+			&lt;LayerGroup name=&quot;Landmarks&quot;&gt;
+				{#each PARIS_SPOTS as spot (spot.name)}
+					&lt;Marker latLng={spot.latLng} /&gt;
+				{/each}
+			&lt;/LayerGroup&gt;
+		&lt;/Overlay&gt;
+	&lt;/Layers&gt;
+	&lt;Zoom /&gt;
+	&lt;Scale /&gt;
+	&lt;Attribution /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Vectors</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Circle, Polygon, Marker, Popup } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Circle latLng={[48.86, 2.35]} radius={600} /&gt;
+	&lt;Polygon
+		latLngs={[
+			[48.87, 2.34],
+			[48.87, 2.36],
+			[48.85, 2.36]
+		]}
+	/&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;Popup&gt;Paris&lt;/Popup&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">GeoJson</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { GeoJson } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_GEOJSON } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;GeoJson data={PARIS_GEOJSON} /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interactive (click to add markers)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import InteractiveMap from &#39;./InteractiveMap.svelte&#39;;
+&lt;/script&gt;
+
+&lt;InteractiveMap latitude={48.8566} longitude={2.3522} zoom={12} /&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="marker"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Marker">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Marker</h2>
+      <div class="badges">
+        <label for="c-12-marker-props" class="badge ok as-toggle">API description</label>
+        <label for="c-12-marker-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-12-marker-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Marker.stories.svelte">marker · ./src/stories/Marker.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-12-marker-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-marker-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-12-marker-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Marker } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type MarkerProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  latLng?: any[] = [0, 0];
+  zIndexOffset?: number = 1;
+  icon?: any;
+  opacity?: number = 1;
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker
+		latLng={[48.8566, 2.3522]}
+		opacity={1}
+		zIndexOffset={1}
+		options={{ draggable: false }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Popup</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, Popup } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker
+		latLng={[48.8566, 2.3522]}
+		opacity={1}
+		zIndexOffset={1}
+		options={{ draggable: false }}
+	&gt;
+		&lt;Popup&gt;Paris, capitale de la France&lt;/Popup&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With ToolTip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, ToolTip } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker
+		latLng={[48.8566, 2.3522]}
+		opacity={1}
+		zIndexOffset={1}
+		options={{ draggable: false }}
+	&gt;
+		&lt;ToolTip&gt;Survole-moi : Paris&lt;/ToolTip&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Popup and ToolTip</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, Popup, ToolTip } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker
+		latLng={[48.8566, 2.3522]}
+		opacity={1}
+		zIndexOffset={1}
+		options={{ draggable: false }}
+	&gt;
+		&lt;Popup&gt;Paris&lt;/Popup&gt;
+		&lt;ToolTip&gt;Paris&lt;/ToolTip&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="polygon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Polygon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Polygon</h2>
+      <div class="badges">
+        <label for="c-13-polygon-props" class="badge ok as-toggle">API description</label>
+        <label for="c-13-polygon-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-13-polygon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Polygon.stories.svelte">polygon · ./src/stories/Polygon.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-13-polygon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-polygon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-13-polygon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Polygon } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type PolygonProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  latLngs?: any[] = [];
+  style?: Record&lt;string, any&gt; = {};
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Triangle</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Polygon } from &#39;svelte-map-leaflet&#39;;
+
+  const TRIANGLE = [
+  	[48.87, 2.34],
+  	[48.87, 2.36],
+  	[48.85, 2.36]
+  ];
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={13}&gt;
+	&lt;Polygon
+		latLngs={TRIANGLE}
+		style={{
+			color: &#39;#3388ff&#39;,
+			fillColor: &#39;#3388ff&#39;,
+			fillOpacity: 0.2,
+			weight: 3
+		}}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="polyline"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Polyline">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Polyline</h2>
+      <div class="badges">
+        <label for="c-14-polyline-props" class="badge ok as-toggle">API description</label>
+        <label for="c-14-polyline-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-14-polyline-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Polyline.stories.svelte">polyline · ./src/stories/Polyline.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-14-polyline-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-polyline-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-14-polyline-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Polyline } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type PolylineProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  latLngs?: any[] = [];
+  style?: Record&lt;string, any&gt; = {};
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Paris Walk</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Polyline } from &#39;svelte-map-leaflet&#39;;
+
+  const ROUTE = [
+  	[48.8584, 2.2945],
+  	[48.8606, 2.3376],
+  	[48.853, 2.3499],
+  	[48.8867, 2.3431]
+  ];
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Polyline
+		latLngs={ROUTE}
+		style={{ color: &#39;#e33&#39;, weight: 4, dashArray: &#39;&#39; || undefined }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dashed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Polyline } from &#39;svelte-map-leaflet&#39;;
+
+  const ROUTE = [
+  	[48.8584, 2.2945],
+  	[48.8606, 2.3376],
+  	[48.853, 2.3499],
+  	[48.8867, 2.3431]
+  ];
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Polyline
+		latLngs={ROUTE}
+		style={{ color: &#39;#e33&#39;, weight: 4, dashArray: &#39;10 8&#39; || undefined }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="popup"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Popup">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Popup</h2>
+      <div class="badges">
+        <label for="c-15-popup-props" class="badge ok as-toggle">API description</label>
+        <label for="c-15-popup-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-15-popup-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Popup.stories.svelte">popup · ./src/stories/Popup.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-15-popup-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-popup-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-15-popup-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Popup } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type PopupProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  latLng?: any[] = [0, 0];
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Bound to a Marker</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, Popup } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;Popup options={{ maxWidth: 300 }}&gt;Paris, capitale de la France&lt;/Popup&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Standalone on the Map</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Popup } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Popup latLng={[48.8566, 2.3522]} options={{ maxWidth: 300 }}&gt;
+		Paris, capitale de la France
+	&lt;/Popup&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="rectangle"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Rectangle">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Rectangle</h2>
+      <div class="badges">
+        <label for="c-16-rectangle-props" class="badge ok as-toggle">API description</label>
+        <label for="c-16-rectangle-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-16-rectangle-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Rectangle.stories.svelte">rectangle · ./src/stories/Rectangle.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-16-rectangle-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-rectangle-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-16-rectangle-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Rectangle } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type RectangleProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  bounds?: any[] = [];
+  style?: Record&lt;string, any&gt; = {};
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Paris Bounds</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Rectangle } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_BOUNDS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Rectangle
+		bounds={PARIS_BOUNDS}
+		style={{
+			color: &#39;#3388ff&#39;,
+			fillColor: &#39;#3388ff&#39;,
+			fillOpacity: 0.2,
+			weight: 3
+		}}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="scale"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Scale">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Scale</h2>
+      <div class="badges">
+        <label for="c-17-scale-props" class="badge ok as-toggle">API description</label>
+        <label for="c-17-scale-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-17-scale-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Scale.stories.svelte">scale · ./src/stories/Scale.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-17-scale-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-scale-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-17-scale-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Scale } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type ScaleProps = {
+  position?: string = &quot;bottomleft&quot;;
+  options?: Record&lt;string, any&gt; = {};
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Metric and Imperial</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Scale } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas&gt;
+	&lt;Scale
+		position=&quot;bottomleft&quot;
+		options={{ imperial: true, metric: true, maxWidth: 100 }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Metric Only</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Scale } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas&gt;
+	&lt;Scale
+		position=&quot;bottomleft&quot;
+		options={{ imperial: false, metric: true, maxWidth: 100 }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="svgoverlay"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="SvgOverlay">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> SvgOverlay</h2>
+      <div class="badges">
+        <label for="c-18-svgoverlay-props" class="badge ok as-toggle">API description</label>
+        <label for="c-18-svgoverlay-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-18-svgoverlay-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/SvgOverlay.stories.svelte">svgoverlay · ./src/stories/SvgOverlay.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-18-svgoverlay-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-svgoverlay-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-18-svgoverlay-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { SvgOverlay } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type SvgOverlayProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  bounds?: any[] = [];
+  zIndex?: number = 1;
+  opacity?: number = 1;
+  svgProps?: Record&lt;string, any&gt; = {};
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sun over Paris</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { SvgOverlay } from &#39;svelte-map-leaflet&#39;;
+  import { PARIS_BOUNDS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas zoom={12}&gt;
+	&lt;SvgOverlay bounds={PARIS_BOUNDS} opacity={1}&gt;
+		&lt;svg width=&quot;600&quot; height=&quot;400&quot; viewBox=&quot;0 0 600 400&quot;&gt;
+			&lt;circle cx=&quot;300&quot; cy=&quot;200&quot; r=&quot;120&quot; fill=&quot;#f5d76e&quot; stroke=&quot;#333&quot; stroke-width=&quot;4&quot; /&gt;
+			&lt;text x=&quot;300&quot; y=&quot;210&quot; font-size=&quot;42&quot; text-anchor=&quot;middle&quot; fill=&quot;#333&quot;&gt;Paris&lt;/text&gt;
+		&lt;/svg&gt;
+	&lt;/SvgOverlay&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="tilelayer"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="TileLayer">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> TileLayer</h2>
+      <div class="badges">
+        <label for="c-19-tilelayer-props" class="badge ok as-toggle">API description</label>
+        <label for="c-19-tilelayer-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-19-tilelayer-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/TileLayer.stories.svelte">tilelayer · ./src/stories/TileLayer.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-19-tilelayer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-tilelayer-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-19-tilelayer-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { TileLayer } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type TileLayerProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  url: any;
+  opacity?: number = 1;
+  zIndex?: number = 1;
+  wms?: boolean = false;
+  options?: Record&lt;string, any&gt; = {};
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">OpenStreetMap</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { TileLayer } from &#39;svelte-map-leaflet&#39;;
+  import { OSM_URL } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas
+	latitude={48.8566}
+	longitude={2.3522}
+	zoom={12}
+	tileUrl=&quot;&quot;
+&gt;
+	&lt;TileLayer url={OSM_URL} opacity={1} zIndex={1} /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">CartoDB Dark</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { TileLayer } from &#39;svelte-map-leaflet&#39;;
+  import { CARTODB_DARK_URL } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas
+	latitude={48.8566}
+	longitude={2.3522}
+	zoom={12}
+	tileUrl=&quot;&quot;
+&gt;
+	&lt;TileLayer url={CARTODB_DARK_URL} opacity={1} zIndex={1} /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">WMS Overlay</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { TileLayer } from &#39;svelte-map-leaflet&#39;;
+  import { OSM_URL } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas
+	latitude={37.8}
+	longitude={(-96)}
+	zoom={4}
+	tileUrl={OSM_URL}
+&gt;
+	&lt;TileLayer
+		url=&quot;https://ahocevar.com/geoserver/wms&quot;
+		wms={true}
+		opacity={1}
+		options={{ layers: &#39;topp:states&#39;, format: &#39;image/png&#39;, transparent: true }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="tooltip"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ToolTip">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ToolTip</h2>
+      <div class="badges">
+        <label for="c-20-tooltip-props" class="badge ok as-toggle">API description</label>
+        <label for="c-20-tooltip-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-20-tooltip-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/ToolTip.stories.svelte">tooltip · ./src/stories/ToolTip.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-20-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-20-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ToolTip } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type ToolTipProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  latLng?: any[] = [0, 0];
+  options?: Record&lt;string, any&gt; = {};
+  children: any;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">On Hover</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, ToolTip } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;ToolTip
+			options={{
+				direction: &#39;top&#39;,
+				permanent: false,
+				sticky: false
+			}}
+		&gt;
+			Paris
+		&lt;/ToolTip&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Permanent</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Marker, ToolTip } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}&gt;
+	&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+		&lt;ToolTip
+			options={{
+				direction: &#39;top&#39;,
+				permanent: true,
+				sticky: false
+			}}
+		&gt;
+			Paris
+		&lt;/ToolTip&gt;
+	&lt;/Marker&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="videooverlay"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="VideoOverlay">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> VideoOverlay</h2>
+      <div class="badges">
+        <label for="c-21-videooverlay-props" class="badge ok as-toggle">API description</label>
+        <label for="c-21-videooverlay-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-21-videooverlay-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/VideoOverlay.stories.svelte">videooverlay · ./src/stories/VideoOverlay.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-21-videooverlay-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-videooverlay-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-21-videooverlay-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { VideoOverlay } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type VideoOverlayProps = {
+  name: any;
+  events?: Record&lt;string, any&gt; = {};
+  url: any;
+  bounds?: any[] = [];
+  zIndex?: number = 1;
+  opacity?: number = 1;
+  options?: Record&lt;string, any&gt; = {};
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Video over Paris</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { VideoOverlay } from &#39;svelte-map-leaflet&#39;;
+  import { SAMPLE_VIDEO_URL, PARIS_BOUNDS } from &#39;./data.js&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas zoom={12}&gt;
+	&lt;VideoOverlay url={SAMPLE_VIDEO_URL} bounds={PARIS_BOUNDS} opacity={1} /&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="zoom"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Zoom">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Zoom</h2>
+      <div class="badges">
+        <label for="c-22-zoom-props" class="badge ok as-toggle">API description</label>
+        <label for="c-22-zoom-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-22-zoom-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Zoom.stories.svelte">zoom · ./src/stories/Zoom.stories.svelte</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-22-zoom-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-zoom-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-22-zoom-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Zoom } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type ZoomProps = {
+  position?: string = &quot;topleft&quot;;
+  options?: Record&lt;string, any&gt; = {};
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Zoom } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas mapOptions={{ zoomControl: false }}&gt;
+	&lt;Zoom
+		position=&quot;topleft&quot;
+		options={{ zoomInText: &#39;+&#39;, zoomOutText: &#39;−&#39; }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Bottom Right</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import MapCanvas from &#39;./MapCanvas.svelte&#39;;
+  import { Zoom } from &#39;svelte-map-leaflet&#39;;
+&lt;/script&gt;
+
+&lt;MapCanvas mapOptions={{ zoomControl: false }}&gt;
+	&lt;Zoom
+		position=&quot;bottomright&quot;
+		options={{ zoomInText: &#39;+&#39;, zoomOutText: &#39;−&#39; }}
+	/&gt;
+&lt;/MapCanvas&gt;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> stories/Introduction</h2>
+      <div class="badges">
+        
+        <label for="doc-0-stories-introduction-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Introduction.mdx">stories-introduction--docs · ./src/stories/Introduction.mdx</div>
+    <div># svelte-map-leaflet Leaflet maps as reactive Svelte 5 components. ## Usage ```svelte cons...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-stories-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code># svelte-map-leaflet
+
+Leaflet maps as reactive Svelte 5 components.
+
+## Usage
+
+```svelte
+&lt;script&gt;
+	import &#39;leaflet/dist/leaflet.css&#39;;
+	import { Map, TileLayer, Marker, Popup } from &#39;svelte-map-leaflet&#39;;
+
+	const mapOptions = { center: [48.8566, 2.3522], zoom: 12 };
+	const tileUrl = &#39;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&#39;;
+&lt;/script&gt;
+
+&lt;div class=&quot;map&quot;&gt;
+	&lt;Map options={mapOptions}&gt;
+		&lt;TileLayer url={tileUrl} /&gt;
+		&lt;Marker latLng={[48.8566, 2.3522]}&gt;
+			&lt;Popup&gt;Paris&lt;/Popup&gt;
+		&lt;/Marker&gt;
+	&lt;/Map&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+	.map {
+		height: 400px;
+		width: 100%;
+	}
+&lt;/style&gt;
+```
+
+## Stories
+
+- **Map / TileLayer** — the map container and its base layers, with several tile providers.
+- **Marker / Popup / ToolTip / Icon / DivIcon** — markers and their overlays.
+- **Circle / Polygon / Polyline / Rectangle** — vector layers.
+- **Zoom / Scale / Attribution / Layers / Control** — map controls.
+- **LayerGroup / FeatureGroup / GeoJson** — layer groups.
+- **ImageOverlay / SvgOverlay / VideoOverlay** — overlays.
+- **Views** — generic, reusable examples: a basic map, markers with popups,
+  a layers control, vectors, GeoJSON, and an interactive map (click to add
+  markers, recenter button).
+
+Every story exposes the component&#39;s main props as controls, so you can
+change the centre, zoom, colours, radii and positions live.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
+    
+  </div>
+</main>
+</body>
+</html>  
