@@ -29,15 +29,18 @@
 
 	// Rebuild the GeoJSON content when `data` changes. The first run is
 	// skipped because the data is already part of the layer at creation.
+	// NOTE: `data` must be read before the early return, otherwise the
+	// effect never subscribes to it and later changes are ignored.
 	let dataInitialized = false;
 	$effect(() => {
+		const currentData = data;
 		if (!dataInitialized) {
 			dataInitialized = true;
 			return;
 		}
 		if (!leafletGeoJson) return;
 		leafletGeoJson.clearLayers();
-		leafletGeoJson.addData(data);
+		leafletGeoJson.addData(currentData);
 	});
 
 	export function getInstance() {

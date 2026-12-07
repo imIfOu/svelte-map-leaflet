@@ -11,8 +11,12 @@
 	$effect(() => {
 		const marker = getMarker?.();
 		if (!marker) return;
-		leafletIcon = L.icon(options);
-		marker.setIcon(leafletIcon);
+		// Use a local variable: assigning to `leafletIcon` and then reading
+		// it in the same effect would make the effect subscribe to itself
+		// and loop (effect_update_depth_exceeded).
+		const icon = L.icon(options);
+		leafletIcon = icon;
+		marker.setIcon(icon);
 	});
 
 	export function getInstance() {

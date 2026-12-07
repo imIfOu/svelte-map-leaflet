@@ -116,8 +116,28 @@ npm install
 npm run dev      # demo app with hot reload (http://localhost:5173)
 npm run build    # build the publishable package into dist/
 npm run check    # svelte-check (0 errors, 0 warnings)
+npm test         # unit tests (Vitest + @testing-library/svelte, jsdom)
+npm run test:watch  # unit tests in watch mode
 npm run watch    # rebuild dist/ on every change to src/
 ```
+
+## Testing
+
+Unit tests live in `tests/` (one file per component group, plus `tests/lib/` for
+the `EventManager`, `Layer` / `DivOverlay` and `Control` helpers). They run with
+[Vitest](https://vitest.dev/) and
+[@testing-library/svelte](https://testing-library.com/docs/svelte-testing-library/intro)
+in jsdom.
+
+Leaflet is mocked in a targeted way (`tests/mocks/leaflet.js`, wired through
+the Vitest alias for `leaflet`): no real map, no DOM panes, no network tiles.
+Tests assert that each component calls the right Leaflet factory with the
+right arguments, adds its layer to the map / group / layers control, updates
+it through its setters when props change, and cleans it up on destroy
+(`remove`, `off`, `unbindPopup` / `unbindTooltip`, `removeLayer`, …). Error
+cases are covered too: components used outside a `<Map>`, a layer factory
+returning nothing, a map that is not initialized yet, and `Icon` / `DivIcon`
+used outside a `Marker`.
 
 ## Breaking changes in 0.6.0 (from 0.5.0)
 
