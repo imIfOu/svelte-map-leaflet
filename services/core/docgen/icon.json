@@ -1,0 +1,34 @@
+{
+  "components": {
+    "icon": {
+      "id": "icon",
+      "name": "Icon",
+      "path": "./src/stories/Icon.stories.svelte",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type IconProps = {\n  options?: Record<string, any> = {};\n}\n```"
+    }
+  }
+}

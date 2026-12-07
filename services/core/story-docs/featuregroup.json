@@ -1,0 +1,34 @@
+{
+  "components": {
+    "featuregroup": {
+      "id": "featuregroup",
+      "name": "FeatureGroup",
+      "path": "./src/stories/FeatureGroup.stories.svelte",
+      "stories": {
+        "featuregroup--markers-and-circle": {
+          "id": "featuregroup--markers-and-circle",
+          "name": "Markers and Circle",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { FeatureGroup, Marker, Circle } from 'svelte-map-leaflet';\n  import { PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas zoom={12}>\n\t<FeatureGroup style={{ color: '#3388ff' }}>\n\t\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t\t<Marker latLng={spot.latLng} />\n\t\t{/each}\n\t\t<Circle latLng={[48.8566, 2.3522]} radius={800} />\n\t</FeatureGroup>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { FeatureGroup, Marker, Circle } from 'svelte-map-leaflet';\n  import { PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<FeatureGroup style={{ color: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#3388ff'"
+            },
+            " }}>\n\t\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t\t<Marker latLng={spot.latLng} />\n\t\t{/each}\n\t\t<Circle latLng={[48.8566, 2.3522]} radius={800} />\n\t</FeatureGroup>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

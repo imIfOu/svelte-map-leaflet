@@ -1,0 +1,164 @@
+{
+  "components": {
+    "tilelayer": {
+      "id": "tilelayer",
+      "name": "TileLayer",
+      "path": "./src/stories/TileLayer.stories.svelte",
+      "stories": {
+        "tilelayer--open-street-map": {
+          "id": "tilelayer--open-street-map",
+          "name": "OpenStreetMap",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<MapCanvas\n\tlatitude={48.8566}\n\tlongitude={2.3522}\n\tzoom={12}\n\ttileUrl=\"\"\n>\n\t<TileLayer url={OSM_URL} opacity={1} zIndex={1} />\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<MapCanvas\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            "\n\ttileUrl=\"\"\n>\n\t<TileLayer ",
+            {
+              "kind": "attrvalue",
+              "before": "url={",
+              "after": "}",
+              "arg": "url",
+              "text": "url={OSM_URL}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zIndex={",
+              "after": "}",
+              "arg": "zIndex",
+              "text": "zIndex={1}"
+            },
+            " />\n</MapCanvas>"
+          ]
+        },
+        "tilelayer--carto-db-dark": {
+          "id": "tilelayer--carto-db-dark",
+          "name": "CartoDB Dark",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { TileLayer } from 'svelte-map-leaflet';\n  import { CARTODB_DARK_URL } from './data.js';\n</script>\n\n<MapCanvas\n\tlatitude={48.8566}\n\tlongitude={2.3522}\n\tzoom={12}\n\ttileUrl=\"\"\n>\n\t<TileLayer url={CARTODB_DARK_URL} opacity={1} zIndex={1} />\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { TileLayer } from 'svelte-map-leaflet';\n  import { CARTODB_DARK_URL } from './data.js';\n</script>\n\n<MapCanvas\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            "\n\ttileUrl=\"\"\n>\n\t<TileLayer ",
+            {
+              "kind": "attrvalue",
+              "before": "url={",
+              "after": "}",
+              "arg": "url",
+              "text": "url={CARTODB_DARK_URL}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zIndex={",
+              "after": "}",
+              "arg": "zIndex",
+              "text": "zIndex={1}"
+            },
+            " />\n</MapCanvas>"
+          ]
+        },
+        "tilelayer--wms-overlay": {
+          "id": "tilelayer--wms-overlay",
+          "name": "WMS Overlay",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<MapCanvas\n\tlatitude={37.8}\n\tlongitude={(-96)}\n\tzoom={4}\n\ttileUrl={OSM_URL}\n>\n\t<TileLayer\n\t\turl=\"https://ahocevar.com/geoserver/wms\"\n\t\twms={true}\n\t\topacity={1}\n\t\toptions={{ layers: 'topp:states', format: 'image/png', transparent: true }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<MapCanvas\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={37.8}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={(-96)}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={4}"
+            },
+            "\n\ttileUrl={OSM_URL}\n>\n\t<TileLayer\n\t\turl=\"https://ahocevar.com/geoserver/wms\"\n\t\twms={true}\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            "\n\t\toptions={{ layers: 'topp:states', format: 'image/png', transparent: true }}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

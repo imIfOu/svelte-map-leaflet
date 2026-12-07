@@ -1,0 +1,160 @@
+{
+  "components": {
+    "circle": {
+      "id": "circle",
+      "name": "Circle",
+      "path": "./src/stories/Circle.stories.svelte",
+      "stories": {
+        "circle--geographic-circle": {
+          "id": "circle--geographic-circle",
+          "name": "Geographic Circle",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Circle } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Circle\n\t\tlatLng={[48.8566, 2.3522]}\n\t\tradius={500}\n\t\tstyle={{ color: '#3388ff', fillColor: '#3388ff', fillOpacity: 0.2 }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Circle } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Circle\n\t\tlatLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "radius={",
+              "after": "}",
+              "arg": "radius",
+              "text": "radius={500}"
+            },
+            "\n\t\tstyle={{ color: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#3388ff'"
+            },
+            ", fillColor: ",
+            {
+              "kind": "value",
+              "arg": "fillColor",
+              "text": "'#3388ff'"
+            },
+            ", fillOpacity: ",
+            {
+              "kind": "value",
+              "arg": "fillOpacity",
+              "text": "0.2"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        },
+        "circle--circle-marker-fixed-pixel-radius": {
+          "id": "circle--circle-marker-fixed-pixel-radius",
+          "name": "Circle Marker (fixed pixel radius)",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Circle } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Circle\n\t\tlatLng={[48.8566, 2.3522]}\n\t\tradius={20}\n\t\tmarker={true}\n\t\tstyle={{ color: '#3388ff', fillColor: '#3388ff', fillOpacity: 0.2 }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Circle } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Circle\n\t\tlatLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "radius={",
+              "after": "}",
+              "arg": "radius",
+              "text": "radius={20}"
+            },
+            "\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "marker={",
+              "after": "}",
+              "arg": "marker",
+              "text": "marker={true}"
+            },
+            "\n\t\tstyle={{ color: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#3388ff'"
+            },
+            ", fillColor: ",
+            {
+              "kind": "value",
+              "arg": "fillColor",
+              "text": "'#3388ff'"
+            },
+            ", fillOpacity: ",
+            {
+              "kind": "value",
+              "arg": "fillOpacity",
+              "text": "0.2"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

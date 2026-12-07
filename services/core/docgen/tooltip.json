@@ -1,0 +1,110 @@
+{
+  "components": {
+    "tooltip": {
+      "id": "tooltip",
+      "name": "ToolTip",
+      "path": "./src/stories/ToolTip.stories.svelte",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "any",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "events": {
+          "name": "events",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        },
+        "latLng": {
+          "name": "latLng",
+          "type": {
+            "name": "other",
+            "value": "any[]",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "defaultValue": {
+              "summary": "[0, 0]"
+            },
+            "category": "properties"
+          }
+        },
+        "options": {
+          "name": "options",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        },
+        "children": {
+          "name": "children",
+          "type": {
+            "name": "other",
+            "value": "any",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type ToolTipProps = {\n  name: any;\n  events?: Record<string, any> = {};\n  latLng?: any[] = [0, 0];\n  options?: Record<string, any> = {};\n  children: any;\n}\n```"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "components": {
+    "icon": {
+      "id": "icon",
+      "name": "Icon",
+      "path": "./src/stories/Icon.stories.svelte",
+      "stories": {
+        "icon--custom-icon": {
+          "id": "icon--custom-icon",
+          "name": "Custom Icon",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Icon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<Icon\n\t\t\toptions={{\n\t\t\t\ticonUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',\n\t\t\t\ticonSize: [25, 41],\n\t\t\t\ticonAnchor: [25 / 2, 41],\n\t\t\t\tpopupAnchor: [1, -41 + 7]\n\t\t\t}}\n\t\t/>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Icon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}>\n\t\t<Icon\n\t\t\toptions={{\n\t\t\t\ticonUrl: ",
+            {
+              "kind": "value",
+              "arg": "iconUrl",
+              "text": "'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png'"
+            },
+            ",\n\t\t\t\ticonSize: [",
+            {
+              "kind": "value",
+              "arg": "iconWidth",
+              "text": "25"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "iconHeight",
+              "text": "41"
+            },
+            "],\n\t\t\t\ticonAnchor: [",
+            {
+              "kind": "value",
+              "arg": "iconWidth",
+              "text": "25"
+            },
+            " / 2, ",
+            {
+              "kind": "value",
+              "arg": "iconHeight",
+              "text": "41"
+            },
+            "],\n\t\t\t\tpopupAnchor: [1, -",
+            {
+              "kind": "value",
+              "arg": "iconHeight",
+              "text": "41"
+            },
+            " + 7]\n\t\t\t}}\n\t\t/>\n\t</Marker>\n</MapCanvas>"
+          ]
+        },
+        "icon--large-icon": {
+          "id": "icon--large-icon",
+          "name": "Large Icon",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Icon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<Icon\n\t\t\toptions={{\n\t\t\t\ticonUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',\n\t\t\t\ticonSize: [50, 82],\n\t\t\t\ticonAnchor: [50 / 2, 82],\n\t\t\t\tpopupAnchor: [1, -82 + 7]\n\t\t\t}}\n\t\t/>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Icon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}>\n\t\t<Icon\n\t\t\toptions={{\n\t\t\t\ticonUrl: ",
+            {
+              "kind": "value",
+              "arg": "iconUrl",
+              "text": "'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png'"
+            },
+            ",\n\t\t\t\ticonSize: [",
+            {
+              "kind": "value",
+              "arg": "iconWidth",
+              "text": "50"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "iconHeight",
+              "text": "82"
+            },
+            "],\n\t\t\t\ticonAnchor: [",
+            {
+              "kind": "value",
+              "arg": "iconWidth",
+              "text": "50"
+            },
+            " / 2, ",
+            {
+              "kind": "value",
+              "arg": "iconHeight",
+              "text": "82"
+            },
+            "],\n\t\t\t\tpopupAnchor: [1, -",
+            {
+              "kind": "value",
+              "arg": "iconHeight",
+              "text": "82"
+            },
+            " + 7]\n\t\t\t}}\n\t\t/>\n\t</Marker>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

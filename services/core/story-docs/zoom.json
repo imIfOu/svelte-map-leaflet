@@ -1,0 +1,68 @@
+{
+  "components": {
+    "zoom": {
+      "id": "zoom",
+      "name": "Zoom",
+      "path": "./src/stories/Zoom.stories.svelte",
+      "stories": {
+        "zoom--default": {
+          "id": "zoom--default",
+          "name": "Default",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Zoom } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ zoomControl: false }}>\n\t<Zoom\n\t\tposition=\"topleft\"\n\t\toptions={{ zoomInText: '+', zoomOutText: '−' }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Zoom } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ zoomControl: false }}>\n\t<Zoom\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"topleft\""
+            },
+            "\n\t\toptions={{ zoomInText: ",
+            {
+              "kind": "value",
+              "arg": "zoomInText",
+              "text": "'+'"
+            },
+            ", zoomOutText: ",
+            {
+              "kind": "value",
+              "arg": "zoomOutText",
+              "text": "'−'"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        },
+        "zoom--bottom-right": {
+          "id": "zoom--bottom-right",
+          "name": "Bottom Right",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Zoom } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ zoomControl: false }}>\n\t<Zoom\n\t\tposition=\"bottomright\"\n\t\toptions={{ zoomInText: '+', zoomOutText: '−' }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Zoom } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ zoomControl: false }}>\n\t<Zoom\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"bottomright\""
+            },
+            "\n\t\toptions={{ zoomInText: ",
+            {
+              "kind": "value",
+              "arg": "zoomInText",
+              "text": "'+'"
+            },
+            ", zoomOutText: ",
+            {
+              "kind": "value",
+              "arg": "zoomOutText",
+              "text": "'−'"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

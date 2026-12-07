@@ -1,0 +1,52 @@
+{
+  "components": {
+    "divicon": {
+      "id": "divicon",
+      "name": "DivIcon",
+      "path": "./src/stories/DivIcon.stories.svelte",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        },
+        "children": {
+          "name": "children",
+          "type": {
+            "name": "other",
+            "value": "any",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type DivIconProps = {\n  options?: Record<string, any> = {};\n  children: any;\n}\n```"
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "components": {
+    "marker": {
+      "id": "marker",
+      "name": "Marker",
+      "path": "./src/stories/Marker.stories.svelte",
+      "stories": {
+        "marker--default": {
+          "id": "marker--default",
+          "name": "Default",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker\n\t\tlatLng={[48.8566, 2.3522]}\n\t\topacity={1}\n\t\tzIndexOffset={1}\n\t\toptions={{ draggable: false }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker\n\t\tlatLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            "\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "zIndexOffset={",
+              "after": "}",
+              "arg": "zIndexOffset",
+              "text": "zIndexOffset={1}"
+            },
+            "\n\t\toptions={{ draggable: ",
+            {
+              "kind": "value",
+              "arg": "draggable",
+              "text": "false"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        },
+        "marker--with-popup": {
+          "id": "marker--with-popup",
+          "name": "With Popup",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker\n\t\tlatLng={[48.8566, 2.3522]}\n\t\topacity={1}\n\t\tzIndexOffset={1}\n\t\toptions={{ draggable: false }}\n\t>\n\t\t<Popup>Paris, capitale de la France</Popup>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker\n\t\tlatLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            "\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "zIndexOffset={",
+              "after": "}",
+              "arg": "zIndexOffset",
+              "text": "zIndexOffset={1}"
+            },
+            "\n\t\toptions={{ draggable: ",
+            {
+              "kind": "value",
+              "arg": "draggable",
+              "text": "false"
+            },
+            " }}\n\t>\n\t\t<Popup>Paris, capitale de la France</Popup>\n\t</Marker>\n</MapCanvas>"
+          ]
+        },
+        "marker--with-tool-tip": {
+          "id": "marker--with-tool-tip",
+          "name": "With ToolTip",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker\n\t\tlatLng={[48.8566, 2.3522]}\n\t\topacity={1}\n\t\tzIndexOffset={1}\n\t\toptions={{ draggable: false }}\n\t>\n\t\t<ToolTip>Survole-moi : Paris</ToolTip>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker\n\t\tlatLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            "\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "zIndexOffset={",
+              "after": "}",
+              "arg": "zIndexOffset",
+              "text": "zIndexOffset={1}"
+            },
+            "\n\t\toptions={{ draggable: ",
+            {
+              "kind": "value",
+              "arg": "draggable",
+              "text": "false"
+            },
+            " }}\n\t>\n\t\t<ToolTip>Survole-moi : Paris</ToolTip>\n\t</Marker>\n</MapCanvas>"
+          ]
+        },
+        "marker--with-popup-and-tool-tip": {
+          "id": "marker--with-popup-and-tool-tip",
+          "name": "With Popup and ToolTip",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker\n\t\tlatLng={[48.8566, 2.3522]}\n\t\topacity={1}\n\t\tzIndexOffset={1}\n\t\toptions={{ draggable: false }}\n\t>\n\t\t<Popup>Paris</Popup>\n\t\t<ToolTip>Paris</ToolTip>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker\n\t\tlatLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            "\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "zIndexOffset={",
+              "after": "}",
+              "arg": "zIndexOffset",
+              "text": "zIndexOffset={1}"
+            },
+            "\n\t\toptions={{ draggable: ",
+            {
+              "kind": "value",
+              "arg": "draggable",
+              "text": "false"
+            },
+            " }}\n\t>\n\t\t<Popup>Paris</Popup>\n\t\t<ToolTip>Paris</ToolTip>\n\t</Marker>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

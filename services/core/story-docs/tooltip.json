@@ -1,0 +1,152 @@
+{
+  "components": {
+    "tooltip": {
+      "id": "tooltip",
+      "name": "ToolTip",
+      "path": "./src/stories/ToolTip.stories.svelte",
+      "stories": {
+        "tooltip--on-hover": {
+          "id": "tooltip--on-hover",
+          "name": "On Hover",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<ToolTip\n\t\t\toptions={{\n\t\t\t\tdirection: 'top',\n\t\t\t\tpermanent: false,\n\t\t\t\tsticky: false\n\t\t\t}}\n\t\t>\n\t\t\tParis\n\t\t</ToolTip>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}>\n\t\t<ToolTip\n\t\t\toptions={{\n\t\t\t\tdirection: ",
+            {
+              "kind": "value",
+              "arg": "direction",
+              "text": "'top'"
+            },
+            ",\n\t\t\t\tpermanent: ",
+            {
+              "kind": "value",
+              "arg": "permanent",
+              "text": "false"
+            },
+            ",\n\t\t\t\tsticky: ",
+            {
+              "kind": "value",
+              "arg": "sticky",
+              "text": "false"
+            },
+            "\n\t\t\t}}\n\t\t>\n\t\t\t",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "content",
+              "text": "Paris"
+            },
+            "\n\t\t</ToolTip>\n\t</Marker>\n</MapCanvas>"
+          ]
+        },
+        "tooltip--permanent": {
+          "id": "tooltip--permanent",
+          "name": "Permanent",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<ToolTip\n\t\t\toptions={{\n\t\t\t\tdirection: 'top',\n\t\t\t\tpermanent: true,\n\t\t\t\tsticky: false\n\t\t\t}}\n\t\t>\n\t\t\tParis\n\t\t</ToolTip>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, ToolTip } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}>\n\t\t<ToolTip\n\t\t\toptions={{\n\t\t\t\tdirection: ",
+            {
+              "kind": "value",
+              "arg": "direction",
+              "text": "'top'"
+            },
+            ",\n\t\t\t\tpermanent: ",
+            {
+              "kind": "value",
+              "arg": "permanent",
+              "text": "true"
+            },
+            ",\n\t\t\t\tsticky: ",
+            {
+              "kind": "value",
+              "arg": "sticky",
+              "text": "false"
+            },
+            "\n\t\t\t}}\n\t\t>\n\t\t\t",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "content",
+              "text": "Paris"
+            },
+            "\n\t\t</ToolTip>\n\t</Marker>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

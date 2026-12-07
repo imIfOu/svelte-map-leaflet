@@ -1,0 +1,51 @@
+{
+  "components": {
+    "control": {
+      "id": "control",
+      "name": "Control",
+      "path": "./src/stories/Control.stories.svelte",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "argTypes": {
+        "position": {
+          "name": "position",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "control": {
+            "type": "text"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"topright\""
+            },
+            "category": "properties"
+          }
+        },
+        "children": {
+          "name": "children",
+          "type": {
+            "name": "other",
+            "value": "any",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type ControlProps = {\n  position?: string = \"topright\";\n  children: any;\n}\n```"
+    }
+  }
+}

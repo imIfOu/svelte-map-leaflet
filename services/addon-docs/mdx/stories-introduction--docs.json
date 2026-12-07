@@ -1,0 +1,18 @@
+{
+  "components": {
+    "stories-introduction--docs": {
+      "id": "stories-introduction--docs",
+      "name": "stories-introduction--docs",
+      "docs": {
+        "stories-introduction--docs": {
+          "id": "stories-introduction--docs",
+          "name": "Docs",
+          "path": "./src/stories/Introduction.mdx",
+          "title": "stories/Introduction",
+          "content": "# svelte-map-leaflet\n\nLeaflet maps as reactive Svelte 5 components.\n\n## Usage\n\n```svelte\n<script>\n\timport 'leaflet/dist/leaflet.css';\n\timport { Map, TileLayer, Marker, Popup } from 'svelte-map-leaflet';\n\n\tconst mapOptions = { center: [48.8566, 2.3522], zoom: 12 };\n\tconst tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';\n</script>\n\n<div class=\"map\">\n\t<Map options={mapOptions}>\n\t\t<TileLayer url={tileUrl} />\n\t\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t\t<Popup>Paris</Popup>\n\t\t</Marker>\n\t</Map>\n</div>\n\n<style>\n\t.map {\n\t\theight: 400px;\n\t\twidth: 100%;\n\t}\n</style>\n```\n\n## Stories\n\n- **Map / TileLayer** — the map container and its base layers, with several tile providers.\n- **Marker / Popup / ToolTip / Icon / DivIcon** — markers and their overlays.\n- **Circle / Polygon / Polyline / Rectangle** — vector layers.\n- **Zoom / Scale / Attribution / Layers / Control** — map controls.\n- **LayerGroup / FeatureGroup / GeoJson** — layer groups.\n- **ImageOverlay / SvgOverlay / VideoOverlay** — overlays.\n- **Views** — generic, reusable examples: a basic map, markers with popups,\n  a layers control, vectors, GeoJSON, and an interactive map (click to add\n  markers, recenter button).\n\nEvery story exposes the component's main props as controls, so you can\nchange the centre, zoom, colours, radii and positions live.\n",
+          "summary": "# svelte-map-leaflet Leaflet maps as reactive Svelte 5 components. ## Usage ```svelte cons..."
+        }
+      }
+    }
+  }
+}

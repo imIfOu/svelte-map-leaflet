@@ -1,0 +1,72 @@
+{
+  "components": {
+    "attribution": {
+      "id": "attribution",
+      "name": "Attribution",
+      "path": "./src/stories/Attribution.stories.svelte",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "argTypes": {
+        "prefix": {
+          "name": "prefix",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "control": {
+            "type": "text"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Leaflet\""
+            },
+            "category": "properties"
+          }
+        },
+        "position": {
+          "name": "position",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "control": {
+            "type": "text"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"bottomright\""
+            },
+            "category": "properties"
+          }
+        },
+        "options": {
+          "name": "options",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type AttributionProps = {\n  prefix?: string = \"Leaflet\";\n  position?: string = \"bottomright\";\n  options?: Record<string, any> = {};\n}\n```"
+    }
+  }
+}

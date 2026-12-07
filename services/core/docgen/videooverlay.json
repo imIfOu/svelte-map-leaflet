@@ -1,0 +1,148 @@
+{
+  "components": {
+    "videooverlay": {
+      "id": "videooverlay",
+      "name": "VideoOverlay",
+      "path": "./src/stories/VideoOverlay.stories.svelte",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "type": {
+            "name": "other",
+            "value": "any",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "events": {
+          "name": "events",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        },
+        "url": {
+          "name": "url",
+          "type": {
+            "name": "other",
+            "value": "any",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "bounds": {
+          "name": "bounds",
+          "type": {
+            "name": "other",
+            "value": "any[]",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            },
+            "category": "properties"
+          }
+        },
+        "zIndex": {
+          "name": "zIndex",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "properties"
+          }
+        },
+        "opacity": {
+          "name": "opacity",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            },
+            "category": "properties"
+          }
+        },
+        "options": {
+          "name": "options",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type VideoOverlayProps = {\n  name: any;\n  events?: Record<string, any> = {};\n  url: any;\n  bounds?: any[] = [];\n  zIndex?: number = 1;\n  opacity?: number = 1;\n  options?: Record<string, any> = {};\n}\n```"
+    }
+  }
+}

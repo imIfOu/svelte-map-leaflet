@@ -1,0 +1,60 @@
+{
+  "components": {
+    "control": {
+      "id": "control",
+      "name": "Control",
+      "path": "./src/stories/Control.stories.svelte",
+      "stories": {
+        "control--custom-content": {
+          "id": "control--custom-content",
+          "name": "Custom Content",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Control } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Control position=\"topright\">\n\t\t<div\n\t\t\tstyle=\"background: white; border: 1px solid #999; border-radius: 4px; padding: 6px 10px; font-size: 14px;\"\n\t\t>\n\t\t\tCustom control\n\t\t</div>\n\t</Control>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Control } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Control ",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"topright\""
+            },
+            ">\n\t\t<div\n\t\t\tstyle=\"background: white; border: 1px solid #999; border-radius: 4px; padding: 6px 10px; font-size: 14px;\"\n\t\t>\n\t\t\t",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "content",
+              "text": "Custom control"
+            },
+            "\n\t\t</div>\n\t</Control>\n</MapCanvas>"
+          ]
+        },
+        "control--bottom-left": {
+          "id": "control--bottom-left",
+          "name": "Bottom Left",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Control } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Control position=\"bottomleft\">\n\t\t<div\n\t\t\tstyle=\"background: white; border: 1px solid #999; border-radius: 4px; padding: 6px 10px; font-size: 14px;\"\n\t\t>\n\t\t\tHello from the corner\n\t\t</div>\n\t</Control>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Control } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Control ",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"bottomleft\""
+            },
+            ">\n\t\t<div\n\t\t\tstyle=\"background: white; border: 1px solid #999; border-radius: 4px; padding: 6px 10px; font-size: 14px;\"\n\t\t>\n\t\t\t",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "content",
+              "text": "Hello from the corner"
+            },
+            "\n\t\t</div>\n\t</Control>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

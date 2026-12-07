@@ -1,0 +1,52 @@
+{
+  "components": {
+    "polygon": {
+      "id": "polygon",
+      "name": "Polygon",
+      "path": "./src/stories/Polygon.stories.svelte",
+      "stories": {
+        "polygon--triangle": {
+          "id": "polygon--triangle",
+          "name": "Triangle",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Polygon } from 'svelte-map-leaflet';\n\n  const TRIANGLE = [\n  \t[48.87, 2.34],\n  \t[48.87, 2.36],\n  \t[48.85, 2.36]\n  ];\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={13}>\n\t<Polygon\n\t\tlatLngs={TRIANGLE}\n\t\tstyle={{\n\t\t\tcolor: '#3388ff',\n\t\t\tfillColor: '#3388ff',\n\t\t\tfillOpacity: 0.2,\n\t\t\tweight: 3\n\t\t}}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Polygon } from 'svelte-map-leaflet';\n\n  const TRIANGLE = [\n  \t[48.87, 2.34],\n  \t[48.87, 2.36],\n  \t[48.85, 2.36]\n  ];\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={13}"
+            },
+            ">\n\t<Polygon\n\t\tlatLngs={TRIANGLE}\n\t\tstyle={{\n\t\t\tcolor: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#3388ff'"
+            },
+            ",\n\t\t\tfillColor: ",
+            {
+              "kind": "value",
+              "arg": "fillColor",
+              "text": "'#3388ff'"
+            },
+            ",\n\t\t\tfillOpacity: ",
+            {
+              "kind": "value",
+              "arg": "fillOpacity",
+              "text": "0.2"
+            },
+            ",\n\t\t\tweight: ",
+            {
+              "kind": "value",
+              "arg": "weight",
+              "text": "3"
+            },
+            "\n\t\t}}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

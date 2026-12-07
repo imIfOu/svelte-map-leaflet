@@ -1,0 +1,36 @@
+{
+  "components": {
+    "layergroup": {
+      "id": "layergroup",
+      "name": "LayerGroup",
+      "path": "./src/stories/LayerGroup.stories.svelte",
+      "stories": {
+        "layergroup--paris-landmarks": {
+          "id": "layergroup--paris-landmarks",
+          "name": "Paris Landmarks",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { LayerGroup, Marker, Popup } from 'svelte-map-leaflet';\n  import { PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas zoom={12}>\n\t<LayerGroup zIndex={1}>\n\t\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t\t<Marker latLng={spot.latLng}>\n\t\t\t\t<Popup>{spot.name}</Popup>\n\t\t\t</Marker>\n\t\t{/each}\n\t</LayerGroup>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { LayerGroup, Marker, Popup } from 'svelte-map-leaflet';\n  import { PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<LayerGroup ",
+            {
+              "kind": "attrvalue",
+              "before": "zIndex={",
+              "after": "}",
+              "arg": "zIndex",
+              "text": "zIndex={1}"
+            },
+            ">\n\t\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t\t<Marker latLng={spot.latLng}>\n\t\t\t\t<Popup>{spot.name}</Popup>\n\t\t\t</Marker>\n\t\t{/each}\n\t</LayerGroup>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

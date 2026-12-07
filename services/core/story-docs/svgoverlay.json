@@ -1,0 +1,44 @@
+{
+  "components": {
+    "svgoverlay": {
+      "id": "svgoverlay",
+      "name": "SvgOverlay",
+      "path": "./src/stories/SvgOverlay.stories.svelte",
+      "stories": {
+        "svgoverlay--sun-over-paris": {
+          "id": "svgoverlay--sun-over-paris",
+          "name": "Sun over Paris",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { SvgOverlay } from 'svelte-map-leaflet';\n  import { PARIS_BOUNDS } from './data.js';\n</script>\n\n<MapCanvas zoom={12}>\n\t<SvgOverlay bounds={PARIS_BOUNDS} opacity={1}>\n\t\t<svg width=\"600\" height=\"400\" viewBox=\"0 0 600 400\">\n\t\t\t<circle cx=\"300\" cy=\"200\" r=\"120\" fill=\"#f5d76e\" stroke=\"#333\" stroke-width=\"4\" />\n\t\t\t<text x=\"300\" y=\"210\" font-size=\"42\" text-anchor=\"middle\" fill=\"#333\">Paris</text>\n\t\t</svg>\n\t</SvgOverlay>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { SvgOverlay } from 'svelte-map-leaflet';\n  import { PARIS_BOUNDS } from './data.js';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<SvgOverlay bounds={PARIS_BOUNDS} ",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            ">\n\t\t<svg width=\"600\" height=\"400\" viewBox=\"0 0 600 400\">\n\t\t\t<circle cx=\"300\" cy=\"200\" r=\"120\" ",
+            {
+              "kind": "attrvalue",
+              "before": "fill={",
+              "after": "}",
+              "arg": "fill",
+              "text": "fill=\"#f5d76e\""
+            },
+            " stroke=\"#333\" stroke-width=\"4\" />\n\t\t\t<text x=\"300\" y=\"210\" font-size=\"42\" text-anchor=\"middle\" fill=\"#333\">Paris</text>\n\t\t</svg>\n\t</SvgOverlay>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

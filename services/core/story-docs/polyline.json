@@ -1,0 +1,80 @@
+{
+  "components": {
+    "polyline": {
+      "id": "polyline",
+      "name": "Polyline",
+      "path": "./src/stories/Polyline.stories.svelte",
+      "stories": {
+        "polyline--paris-walk": {
+          "id": "polyline--paris-walk",
+          "name": "Paris Walk",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Polyline } from 'svelte-map-leaflet';\n\n  const ROUTE = [\n  \t[48.8584, 2.2945],\n  \t[48.8606, 2.3376],\n  \t[48.853, 2.3499],\n  \t[48.8867, 2.3431]\n  ];\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Polyline\n\t\tlatLngs={ROUTE}\n\t\tstyle={{ color: '#e33', weight: 4, dashArray: '' || undefined }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Polyline } from 'svelte-map-leaflet';\n\n  const ROUTE = [\n  \t[48.8584, 2.2945],\n  \t[48.8606, 2.3376],\n  \t[48.853, 2.3499],\n  \t[48.8867, 2.3431]\n  ];\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Polyline\n\t\tlatLngs={ROUTE}\n\t\tstyle={{ color: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#e33'"
+            },
+            ", weight: ",
+            {
+              "kind": "value",
+              "arg": "weight",
+              "text": "4"
+            },
+            ", dashArray: ",
+            {
+              "kind": "value",
+              "arg": "dashArray",
+              "text": "''"
+            },
+            " || undefined }}\n\t/>\n</MapCanvas>"
+          ]
+        },
+        "polyline--dashed": {
+          "id": "polyline--dashed",
+          "name": "Dashed",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Polyline } from 'svelte-map-leaflet';\n\n  const ROUTE = [\n  \t[48.8584, 2.2945],\n  \t[48.8606, 2.3376],\n  \t[48.853, 2.3499],\n  \t[48.8867, 2.3431]\n  ];\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Polyline\n\t\tlatLngs={ROUTE}\n\t\tstyle={{ color: '#e33', weight: 4, dashArray: '10 8' || undefined }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Polyline } from 'svelte-map-leaflet';\n\n  const ROUTE = [\n  \t[48.8584, 2.2945],\n  \t[48.8606, 2.3376],\n  \t[48.853, 2.3499],\n  \t[48.8867, 2.3431]\n  ];\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Polyline\n\t\tlatLngs={ROUTE}\n\t\tstyle={{ color: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#e33'"
+            },
+            ", weight: ",
+            {
+              "kind": "value",
+              "arg": "weight",
+              "text": "4"
+            },
+            ", dashArray: ",
+            {
+              "kind": "value",
+              "arg": "dashArray",
+              "text": "'10 8'"
+            },
+            " || undefined }}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

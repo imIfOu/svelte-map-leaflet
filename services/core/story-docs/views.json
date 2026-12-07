@@ -1,0 +1,204 @@
+{
+  "components": {
+    "views": {
+      "id": "views",
+      "name": "MapCanvas",
+      "path": "./src/stories/Views.stories.svelte",
+      "stories": {
+        "views--basic-map": {
+          "id": "views--basic-map",
+          "name": "Basic Map",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12} />",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            " />"
+          ]
+        },
+        "views--markers-and-popups": {
+          "id": "views--markers-and-popups",
+          "name": "Markers and Popups",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup, ToolTip } from 'svelte-map-leaflet';\n  import { PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t<Marker latLng={spot.latLng}>\n\t\t\t<Popup>{spot.name}</Popup>\n\t\t\t<ToolTip>{spot.name}</ToolTip>\n\t\t</Marker>\n\t{/each}\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup, ToolTip } from 'svelte-map-leaflet';\n  import { PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t<Marker latLng={spot.latLng}>\n\t\t\t<Popup>{spot.name}</Popup>\n\t\t\t<ToolTip>{spot.name}</ToolTip>\n\t\t</Marker>\n\t{/each}\n</MapCanvas>"
+          ]
+        },
+        "views--layers-control": {
+          "id": "views--layers-control",
+          "name": "Layers Control",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import {\n    Layers,\n    BaseLayer,\n    TileLayer,\n    Overlay,\n    LayerGroup,\n    Marker,\n    Zoom,\n    Scale,\n    Attribution,\n  } from 'svelte-map-leaflet';\n  import { OSM_URL, CARTODB_LIGHT_URL, PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas\n\tlatitude={48.8566}\n\tlongitude={2.3522}\n\tzoom={12}\n\ttileUrl=\"\"\n\tmapOptions={{ zoomControl: false }}\n>\n\t<Layers>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"OpenStreetMap\" url={OSM_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Light\" url={CARTODB_LIGHT_URL} />\n\t\t</BaseLayer>\n\t\t<Overlay>\n\t\t\t<LayerGroup name=\"Landmarks\">\n\t\t\t\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t\t\t\t<Marker latLng={spot.latLng} />\n\t\t\t\t{/each}\n\t\t\t</LayerGroup>\n\t\t</Overlay>\n\t</Layers>\n\t<Zoom />\n\t<Scale />\n\t<Attribution />\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import {\n    Layers,\n    BaseLayer,\n    TileLayer,\n    Overlay,\n    LayerGroup,\n    Marker,\n    Zoom,\n    Scale,\n    Attribution,\n  } from 'svelte-map-leaflet';\n  import { OSM_URL, CARTODB_LIGHT_URL, PARIS_SPOTS } from './data.js';\n</script>\n\n<MapCanvas\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            "\n\t",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            "\n\ttileUrl=\"\"\n\tmapOptions={{ zoomControl: false }}\n>\n\t<Layers>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"OpenStreetMap\" url={OSM_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Light\" url={CARTODB_LIGHT_URL} />\n\t\t</BaseLayer>\n\t\t<Overlay>\n\t\t\t<LayerGroup name=\"Landmarks\">\n\t\t\t\t{#each PARIS_SPOTS as spot (spot.name)}\n\t\t\t\t\t<Marker latLng={spot.latLng} />\n\t\t\t\t{/each}\n\t\t\t</LayerGroup>\n\t\t</Overlay>\n\t</Layers>\n\t<Zoom />\n\t<Scale />\n\t<Attribution />\n</MapCanvas>"
+          ]
+        },
+        "views--vectors": {
+          "id": "views--vectors",
+          "name": "Vectors",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Circle, Polygon, Marker, Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Circle latLng={[48.86, 2.35]} radius={600} />\n\t<Polygon\n\t\tlatLngs={[\n\t\t\t[48.87, 2.34],\n\t\t\t[48.87, 2.36],\n\t\t\t[48.85, 2.36]\n\t\t]}\n\t/>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<Popup>Paris</Popup>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Circle, Polygon, Marker, Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Circle latLng={[48.86, 2.35]} radius={600} />\n\t<Polygon\n\t\tlatLngs={[\n\t\t\t[48.87, 2.34],\n\t\t\t[48.87, 2.36],\n\t\t\t[48.85, 2.36]\n\t\t]}\n\t/>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<Popup>Paris</Popup>\n\t</Marker>\n</MapCanvas>"
+          ]
+        },
+        "views--geo-json": {
+          "id": "views--geo-json",
+          "name": "GeoJson",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { GeoJson } from 'svelte-map-leaflet';\n  import { PARIS_GEOJSON } from './data.js';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<GeoJson data={PARIS_GEOJSON} />\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { GeoJson } from 'svelte-map-leaflet';\n  import { PARIS_GEOJSON } from './data.js';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<GeoJson data={PARIS_GEOJSON} />\n</MapCanvas>"
+          ]
+        },
+        "views--interactive-click-to-add-markers": {
+          "id": "views--interactive-click-to-add-markers",
+          "name": "Interactive (click to add markers)",
+          "snippet": "<script>\n  import InteractiveMap from './InteractiveMap.svelte';\n</script>\n\n<InteractiveMap latitude={48.8566} longitude={2.3522} zoom={12} />",
+          "template": [
+            "<script>\n  import InteractiveMap from './InteractiveMap.svelte';\n</script>\n\n<InteractiveMap ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

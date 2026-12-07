@@ -1,0 +1,162 @@
+{
+  "components": {
+    "map": {
+      "id": "map",
+      "name": "Map",
+      "path": "./src/stories/Map.stories.svelte",
+      "stories": {
+        "map--paris": {
+          "id": "map--paris",
+          "name": "Paris",
+          "snippet": "<script>\n  import { Map, TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<div style=\"height: 400px; width: 100%;\">\n\t<Map\n\t\toptions={{\n\t\t\tcenter: [48.8566, 2.3522],\n\t\t\tzoom: 12,\n\t\t\tzoomControl: true,\n\t\t\tscrollWheelZoom: true,\n\t\t\tdragging: true\n\t\t}}\n\t>\n\t\t<TileLayer url={OSM_URL} />\n\t</Map>\n</div>",
+          "template": [
+            "<script>\n  import { Map, TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<div style=\"height: 400px; width: 100%;\">\n\t<Map\n\t\toptions={{\n\t\t\tcenter: [",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "],\n\t\t\tzoom: ",
+            {
+              "kind": "value",
+              "arg": "zoom",
+              "text": "12"
+            },
+            ",\n\t\t\tzoomControl: ",
+            {
+              "kind": "value",
+              "arg": "zoomControl",
+              "text": "true"
+            },
+            ",\n\t\t\tscrollWheelZoom: ",
+            {
+              "kind": "value",
+              "arg": "scrollWheelZoom",
+              "text": "true"
+            },
+            ",\n\t\t\tdragging: ",
+            {
+              "kind": "value",
+              "arg": "dragging",
+              "text": "true"
+            },
+            "\n\t\t}}\n\t>\n\t\t<TileLayer ",
+            {
+              "kind": "attrvalue",
+              "name": "url",
+              "before": "url={",
+              "after": "}",
+              "arg": "tileUrl",
+              "text": "url={OSM_URL}"
+            },
+            " />\n\t</Map>\n</div>"
+          ]
+        },
+        "map--lille": {
+          "id": "map--lille",
+          "name": "Lille",
+          "snippet": "<script>\n  import { Map, TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<div style=\"height: 400px; width: 100%;\">\n\t<Map\n\t\toptions={{\n\t\t\tcenter: [50.6292, 3.0573],\n\t\t\tzoom: 13,\n\t\t\tzoomControl: true,\n\t\t\tscrollWheelZoom: true,\n\t\t\tdragging: true\n\t\t}}\n\t>\n\t\t<TileLayer url={OSM_URL} />\n\t</Map>\n</div>",
+          "template": [
+            "<script>\n  import { Map, TileLayer } from 'svelte-map-leaflet';\n  import { OSM_URL } from './data.js';\n</script>\n\n<div style=\"height: 400px; width: 100%;\">\n\t<Map\n\t\toptions={{\n\t\t\tcenter: [",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "50.6292"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "3.0573"
+            },
+            "],\n\t\t\tzoom: ",
+            {
+              "kind": "value",
+              "arg": "zoom",
+              "text": "13"
+            },
+            ",\n\t\t\tzoomControl: ",
+            {
+              "kind": "value",
+              "arg": "zoomControl",
+              "text": "true"
+            },
+            ",\n\t\t\tscrollWheelZoom: ",
+            {
+              "kind": "value",
+              "arg": "scrollWheelZoom",
+              "text": "true"
+            },
+            ",\n\t\t\tdragging: ",
+            {
+              "kind": "value",
+              "arg": "dragging",
+              "text": "true"
+            },
+            "\n\t\t}}\n\t>\n\t\t<TileLayer ",
+            {
+              "kind": "attrvalue",
+              "name": "url",
+              "before": "url={",
+              "after": "}",
+              "arg": "tileUrl",
+              "text": "url={OSM_URL}"
+            },
+            " />\n\t</Map>\n</div>"
+          ]
+        },
+        "map--no-tile-layer": {
+          "id": "map--no-tile-layer",
+          "name": "No Tile Layer",
+          "snippet": "<script>\n  import { Map } from 'svelte-map-leaflet';\n</script>\n\n<div style=\"height: 400px; width: 100%; background: #aad3df;\">\n\t<Map\n\t\toptions={{\n\t\t\tcenter: [48.8566, 2.3522],\n\t\t\tzoom: 12,\n\t\t\tzoomControl: true,\n\t\t\tscrollWheelZoom: true,\n\t\t\tdragging: true\n\t\t}}\n\t/>\n</div>",
+          "template": [
+            "<script>\n  import { Map } from 'svelte-map-leaflet';\n</script>\n\n<div style=\"height: 400px; width: 100%; background: #aad3df;\">\n\t<Map\n\t\toptions={{\n\t\t\tcenter: [",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "],\n\t\t\tzoom: ",
+            {
+              "kind": "value",
+              "arg": "zoom",
+              "text": "12"
+            },
+            ",\n\t\t\tzoomControl: ",
+            {
+              "kind": "value",
+              "arg": "zoomControl",
+              "text": "true"
+            },
+            ",\n\t\t\tscrollWheelZoom: ",
+            {
+              "kind": "value",
+              "arg": "scrollWheelZoom",
+              "text": "true"
+            },
+            ",\n\t\t\tdragging: ",
+            {
+              "kind": "value",
+              "arg": "dragging",
+              "text": "true"
+            },
+            "\n\t\t}}\n\t/>\n</div>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

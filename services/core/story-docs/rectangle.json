@@ -1,0 +1,52 @@
+{
+  "components": {
+    "rectangle": {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "path": "./src/stories/Rectangle.stories.svelte",
+      "stories": {
+        "rectangle--paris-bounds": {
+          "id": "rectangle--paris-bounds",
+          "name": "Paris Bounds",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Rectangle } from 'svelte-map-leaflet';\n  import { PARIS_BOUNDS } from './data.js';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Rectangle\n\t\tbounds={PARIS_BOUNDS}\n\t\tstyle={{\n\t\t\tcolor: '#3388ff',\n\t\t\tfillColor: '#3388ff',\n\t\t\tfillOpacity: 0.2,\n\t\t\tweight: 3\n\t\t}}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Rectangle } from 'svelte-map-leaflet';\n  import { PARIS_BOUNDS } from './data.js';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Rectangle\n\t\tbounds={PARIS_BOUNDS}\n\t\tstyle={{\n\t\t\tcolor: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#3388ff'"
+            },
+            ",\n\t\t\tfillColor: ",
+            {
+              "kind": "value",
+              "arg": "fillColor",
+              "text": "'#3388ff'"
+            },
+            ",\n\t\t\tfillOpacity: ",
+            {
+              "kind": "value",
+              "arg": "fillOpacity",
+              "text": "0.2"
+            },
+            ",\n\t\t\tweight: ",
+            {
+              "kind": "value",
+              "arg": "weight",
+              "text": "3"
+            },
+            "\n\t\t}}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

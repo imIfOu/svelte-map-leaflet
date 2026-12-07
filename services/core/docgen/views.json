@@ -1,0 +1,148 @@
+{
+  "components": {
+    "views": {
+      "id": "views",
+      "name": "MapCanvas",
+      "path": "./src/stories/Views.stories.svelte",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "argTypes": {
+        "latitude": {
+          "name": "latitude",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "48.8566"
+            },
+            "category": "properties"
+          }
+        },
+        "longitude": {
+          "name": "longitude",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2.3522"
+            },
+            "category": "properties"
+          }
+        },
+        "zoom": {
+          "name": "zoom",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "12"
+            },
+            "category": "properties"
+          }
+        },
+        "tileUrl": {
+          "name": "tileUrl",
+          "type": {
+            "name": "literal",
+            "value": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "\"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png\""
+            },
+            "defaultValue": {
+              "summary": "\"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png\""
+            },
+            "category": "properties"
+          }
+        },
+        "mapOptions": {
+          "name": "mapOptions",
+          "type": {
+            "name": "other",
+            "value": "Record<string, any>",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, any>"
+            },
+            "defaultValue": {
+              "summary": "{}"
+            },
+            "category": "properties"
+          }
+        },
+        "height": {
+          "name": "height",
+          "type": {
+            "name": "string",
+            "required": false
+          },
+          "control": {
+            "type": "text"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"400px\""
+            },
+            "category": "properties"
+          }
+        },
+        "children": {
+          "name": "children",
+          "type": {
+            "name": "other",
+            "value": "any",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type MapCanvasProps = {\n  latitude?: number = 48.8566;\n  longitude?: number = 2.3522;\n  zoom?: number = 12;\n  tileUrl?: \"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png\" = \"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png\";\n  mapOptions?: Record<string, any> = {};\n  height?: string = \"400px\";\n  children: any;\n}\n```"
+    }
+  }
+}

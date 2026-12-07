@@ -1,0 +1,68 @@
+{
+  "components": {
+    "geojson": {
+      "id": "geojson",
+      "name": "GeoJson",
+      "path": "./src/stories/GeoJson.stories.svelte",
+      "stories": {
+        "geojson--paris-landmarks": {
+          "id": "geojson--paris-landmarks",
+          "name": "Paris Landmarks",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { GeoJson } from 'svelte-map-leaflet';\n  import { PARIS_GEOJSON } from './data.js';\n\n  const POINTS_ONLY = {\n  \ttype: 'FeatureCollection',\n  \tfeatures: PARIS_GEOJSON.features.filter((f) => f.geometry.type === 'Point')\n  };\n</script>\n\n<MapCanvas zoom={12}>\n\t<GeoJson\n\t\tdata={true ? PARIS_GEOJSON : POINTS_ONLY}\n\t\tstyle={{ color: '#3388ff' }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { GeoJson } from 'svelte-map-leaflet';\n  import { PARIS_GEOJSON } from './data.js';\n\n  const POINTS_ONLY = {\n  \ttype: 'FeatureCollection',\n  \tfeatures: PARIS_GEOJSON.features.filter((f) => f.geometry.type === 'Point')\n  };\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<GeoJson\n\t\tdata={",
+            {
+              "kind": "value",
+              "arg": "showPolygon",
+              "text": "true"
+            },
+            " ? PARIS_GEOJSON : POINTS_ONLY}\n\t\tstyle={{ color: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#3388ff'"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        },
+        "geojson--points-only": {
+          "id": "geojson--points-only",
+          "name": "Points Only",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { GeoJson } from 'svelte-map-leaflet';\n  import { PARIS_GEOJSON } from './data.js';\n\n  const POINTS_ONLY = {\n  \ttype: 'FeatureCollection',\n  \tfeatures: PARIS_GEOJSON.features.filter((f) => f.geometry.type === 'Point')\n  };\n</script>\n\n<MapCanvas zoom={12}>\n\t<GeoJson\n\t\tdata={false ? PARIS_GEOJSON : POINTS_ONLY}\n\t\tstyle={{ color: '#3388ff' }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { GeoJson } from 'svelte-map-leaflet';\n  import { PARIS_GEOJSON } from './data.js';\n\n  const POINTS_ONLY = {\n  \ttype: 'FeatureCollection',\n  \tfeatures: PARIS_GEOJSON.features.filter((f) => f.geometry.type === 'Point')\n  };\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<GeoJson\n\t\tdata={",
+            {
+              "kind": "value",
+              "arg": "showPolygon",
+              "text": "false"
+            },
+            " ? PARIS_GEOJSON : POINTS_ONLY}\n\t\tstyle={{ color: ",
+            {
+              "kind": "value",
+              "arg": "color",
+              "text": "'#3388ff'"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

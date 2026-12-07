@@ -1,0 +1,60 @@
+{
+  "components": {
+    "attribution": {
+      "id": "attribution",
+      "name": "Attribution",
+      "path": "./src/stories/Attribution.stories.svelte",
+      "stories": {
+        "attribution--default": {
+          "id": "attribution--default",
+          "name": "Default",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Attribution } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ attributionControl: false }}>\n\t<Attribution position=\"bottomright\" prefix=\"Leaflet\" />\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Attribution } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ attributionControl: false }}>\n\t<Attribution ",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"bottomright\""
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "prefix={",
+              "after": "}",
+              "arg": "prefix",
+              "text": "prefix=\"Leaflet\""
+            },
+            " />\n</MapCanvas>"
+          ]
+        },
+        "attribution--custom-prefix": {
+          "id": "attribution--custom-prefix",
+          "name": "Custom Prefix",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Attribution } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ attributionControl: false }}>\n\t<Attribution position=\"bottomright\" prefix=\"svelte-map-leaflet\" />\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Attribution } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas mapOptions={{ attributionControl: false }}>\n\t<Attribution ",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"bottomright\""
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "prefix={",
+              "after": "}",
+              "arg": "prefix",
+              "text": "prefix=\"svelte-map-leaflet\""
+            },
+            " />\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

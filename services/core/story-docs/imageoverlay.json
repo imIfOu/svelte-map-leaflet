@@ -1,0 +1,44 @@
+{
+  "components": {
+    "imageoverlay": {
+      "id": "imageoverlay",
+      "name": "ImageOverlay",
+      "path": "./src/stories/ImageOverlay.stories.svelte",
+      "stories": {
+        "imageoverlay--over-paris": {
+          "id": "imageoverlay--over-paris",
+          "name": "Over Paris",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { ImageOverlay } from 'svelte-map-leaflet';\n  import { SAMPLE_IMAGE_URL, PARIS_BOUNDS } from './data.js';\n</script>\n\n<MapCanvas zoom={12}>\n\t<ImageOverlay url={SAMPLE_IMAGE_URL} bounds={PARIS_BOUNDS} opacity={1} />\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { ImageOverlay } from 'svelte-map-leaflet';\n  import { SAMPLE_IMAGE_URL, PARIS_BOUNDS } from './data.js';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<ImageOverlay ",
+            {
+              "kind": "attrvalue",
+              "before": "url={",
+              "after": "}",
+              "arg": "url",
+              "text": "url={SAMPLE_IMAGE_URL}"
+            },
+            " bounds={PARIS_BOUNDS} ",
+            {
+              "kind": "attrvalue",
+              "before": "opacity={",
+              "after": "}",
+              "arg": "opacity",
+              "text": "opacity={1}"
+            },
+            " />\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

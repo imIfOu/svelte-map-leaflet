@@ -1,0 +1,56 @@
+{
+  "components": {
+    "layers": {
+      "id": "layers",
+      "name": "Layers",
+      "path": "./src/stories/Layers.stories.svelte",
+      "stories": {
+        "layers--base-layers-and-overlay": {
+          "id": "layers--base-layers-and-overlay",
+          "name": "Base Layers and Overlay",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Layers, BaseLayer, TileLayer, Overlay, LayerGroup, Marker } from 'svelte-map-leaflet';\n  import { OSM_URL, CARTODB_LIGHT_URL, CARTODB_DARK_URL } from './data.js';\n</script>\n\n<MapCanvas tileUrl=\"\" mapOptions={{ zoomControl: false }}>\n\t<Layers position=\"topright\" options={{ collapsed: true }}>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"OpenStreetMap\" url={OSM_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Light\" url={CARTODB_LIGHT_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Dark\" url={CARTODB_DARK_URL} />\n\t\t</BaseLayer>\n\t\t<Overlay>\n\t\t\t<LayerGroup name=\"Markers\">\n\t\t\t\t<Marker latLng={[48.8566, 2.3522]} />\n\t\t\t\t<Marker latLng={[48.8584, 2.2945]} />\n\t\t\t</LayerGroup>\n\t\t</Overlay>\n\t</Layers>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Layers, BaseLayer, TileLayer, Overlay, LayerGroup, Marker } from 'svelte-map-leaflet';\n  import { OSM_URL, CARTODB_LIGHT_URL, CARTODB_DARK_URL } from './data.js';\n</script>\n\n<MapCanvas tileUrl=\"\" mapOptions={{ zoomControl: false }}>\n\t<Layers ",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"topright\""
+            },
+            " options={{ collapsed: ",
+            {
+              "kind": "value",
+              "arg": "collapsed",
+              "text": "true"
+            },
+            " }}>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"OpenStreetMap\" url={OSM_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Light\" url={CARTODB_LIGHT_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Dark\" url={CARTODB_DARK_URL} />\n\t\t</BaseLayer>\n\t\t<Overlay>\n\t\t\t<LayerGroup name=\"Markers\">\n\t\t\t\t<Marker latLng={[48.8566, 2.3522]} />\n\t\t\t\t<Marker latLng={[48.8584, 2.2945]} />\n\t\t\t</LayerGroup>\n\t\t</Overlay>\n\t</Layers>\n</MapCanvas>"
+          ]
+        },
+        "layers--expanded": {
+          "id": "layers--expanded",
+          "name": "Expanded",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Layers, BaseLayer, TileLayer, Overlay, LayerGroup, Marker } from 'svelte-map-leaflet';\n  import { OSM_URL, CARTODB_LIGHT_URL } from './data.js';\n</script>\n\n<MapCanvas tileUrl=\"\" mapOptions={{ zoomControl: false }}>\n\t<Layers position=\"topright\" options={{ collapsed: false }}>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"OpenStreetMap\" url={OSM_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Light\" url={CARTODB_LIGHT_URL} />\n\t\t</BaseLayer>\n\t\t<Overlay>\n\t\t\t<LayerGroup name=\"Markers\">\n\t\t\t\t<Marker latLng={[48.8566, 2.3522]} />\n\t\t\t</LayerGroup>\n\t\t</Overlay>\n\t</Layers>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Layers, BaseLayer, TileLayer, Overlay, LayerGroup, Marker } from 'svelte-map-leaflet';\n  import { OSM_URL, CARTODB_LIGHT_URL } from './data.js';\n</script>\n\n<MapCanvas tileUrl=\"\" mapOptions={{ zoomControl: false }}>\n\t<Layers ",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"topright\""
+            },
+            " options={{ collapsed: ",
+            {
+              "kind": "value",
+              "arg": "collapsed",
+              "text": "false"
+            },
+            " }}>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"OpenStreetMap\" url={OSM_URL} />\n\t\t</BaseLayer>\n\t\t<BaseLayer>\n\t\t\t<TileLayer name=\"CartoDB Light\" url={CARTODB_LIGHT_URL} />\n\t\t</BaseLayer>\n\t\t<Overlay>\n\t\t\t<LayerGroup name=\"Markers\">\n\t\t\t\t<Marker latLng={[48.8566, 2.3522]} />\n\t\t\t</LayerGroup>\n\t\t</Overlay>\n\t</Layers>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

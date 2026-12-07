@@ -1,0 +1,128 @@
+{
+  "components": {
+    "popup": {
+      "id": "popup",
+      "name": "Popup",
+      "path": "./src/stories/Popup.stories.svelte",
+      "stories": {
+        "popup--bound-to-a-marker": {
+          "id": "popup--bound-to-a-marker",
+          "name": "Bound to a Marker",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<Popup options={{ maxWidth: 300 }}>Paris, capitale de la France</Popup>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}>\n\t\t<Popup options={{ maxWidth: ",
+            {
+              "kind": "value",
+              "arg": "maxWidth",
+              "text": "300"
+            },
+            " }}>",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "content",
+              "text": "Paris, capitale de la France"
+            },
+            "</Popup>\n\t</Marker>\n</MapCanvas>"
+          ]
+        },
+        "popup--standalone-on-the-map": {
+          "id": "popup--standalone-on-the-map",
+          "name": "Standalone on the Map",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Popup latLng={[48.8566, 2.3522]} options={{ maxWidth: 300 }}>\n\t\tParis, capitale de la France\n\t</Popup>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Popup } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Popup latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]} options={{ maxWidth: ",
+            {
+              "kind": "value",
+              "arg": "maxWidth",
+              "text": "300"
+            },
+            " }}>\n\t\t",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "content",
+              "text": "Paris, capitale de la France"
+            },
+            "\n\t</Popup>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

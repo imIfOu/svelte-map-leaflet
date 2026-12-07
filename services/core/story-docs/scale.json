@@ -1,0 +1,80 @@
+{
+  "components": {
+    "scale": {
+      "id": "scale",
+      "name": "Scale",
+      "path": "./src/stories/Scale.stories.svelte",
+      "stories": {
+        "scale--metric-and-imperial": {
+          "id": "scale--metric-and-imperial",
+          "name": "Metric and Imperial",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Scale } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Scale\n\t\tposition=\"bottomleft\"\n\t\toptions={{ imperial: true, metric: true, maxWidth: 100 }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Scale } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Scale\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"bottomleft\""
+            },
+            "\n\t\toptions={{ imperial: ",
+            {
+              "kind": "value",
+              "arg": "imperial",
+              "text": "true"
+            },
+            ", metric: ",
+            {
+              "kind": "value",
+              "arg": "metric",
+              "text": "true"
+            },
+            ", maxWidth: ",
+            {
+              "kind": "value",
+              "arg": "maxWidth",
+              "text": "100"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        },
+        "scale--metric-only": {
+          "id": "scale--metric-only",
+          "name": "Metric Only",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Scale } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Scale\n\t\tposition=\"bottomleft\"\n\t\toptions={{ imperial: false, metric: true, maxWidth: 100 }}\n\t/>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Scale } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas>\n\t<Scale\n\t\t",
+            {
+              "kind": "attrvalue",
+              "before": "position={",
+              "after": "}",
+              "arg": "position",
+              "text": "position=\"bottomleft\""
+            },
+            "\n\t\toptions={{ imperial: ",
+            {
+              "kind": "value",
+              "arg": "imperial",
+              "text": "false"
+            },
+            ", metric: ",
+            {
+              "kind": "value",
+              "arg": "metric",
+              "text": "true"
+            },
+            ", maxWidth: ",
+            {
+              "kind": "value",
+              "arg": "maxWidth",
+              "text": "100"
+            },
+            " }}\n\t/>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

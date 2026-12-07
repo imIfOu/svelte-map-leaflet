@@ -1,0 +1,128 @@
+{
+  "components": {
+    "divicon": {
+      "id": "divicon",
+      "name": "DivIcon",
+      "path": "./src/stories/DivIcon.stories.svelte",
+      "stories": {
+        "divicon--text-label": {
+          "id": "divicon--text-label",
+          "name": "Text Label",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, DivIcon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<DivIcon options={{ className: '' }}>\n\t\t\t<span\n\t\t\t\tstyle=\"background: white; border: 1px solid #333; border-radius: 4px; padding: 2px 6px; font-size: 14px; white-space: nowrap;\"\n\t\t\t>\n\t\t\t\t📍 Paris\n\t\t\t</span>\n\t\t</DivIcon>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, DivIcon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}>\n\t\t<DivIcon options={{ className: ",
+            {
+              "kind": "value",
+              "arg": "className",
+              "text": "''"
+            },
+            " }}>\n\t\t\t<span\n\t\t\t\tstyle=\"background: white; border: 1px solid #333; border-radius: 4px; padding: 2px 6px; font-size: 14px; white-space: nowrap;\"\n\t\t\t>\n\t\t\t\t",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "html",
+              "text": "📍 Paris"
+            },
+            "\n\t\t\t</span>\n\t\t</DivIcon>\n\t</Marker>\n</MapCanvas>"
+          ]
+        },
+        "divicon--coloured-badge": {
+          "id": "divicon--coloured-badge",
+          "name": "Coloured Badge",
+          "snippet": "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, DivIcon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas latitude={48.8566} longitude={2.3522} zoom={12}>\n\t<Marker latLng={[48.8566, 2.3522]}>\n\t\t<DivIcon options={{ className: '' }}>\n\t\t\t<span\n\t\t\t\tstyle=\"display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #d33; color: white; font-weight: bold;\"\n\t\t\t>\n\t\t\t\t42\n\t\t\t</span>\n\t\t</DivIcon>\n\t</Marker>\n</MapCanvas>",
+          "template": [
+            "<script>\n  import MapCanvas from './MapCanvas.svelte';\n  import { Marker, DivIcon } from 'svelte-map-leaflet';\n</script>\n\n<MapCanvas ",
+            {
+              "kind": "attrvalue",
+              "before": "latitude={",
+              "after": "}",
+              "arg": "latitude",
+              "text": "latitude={48.8566}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "longitude={",
+              "after": "}",
+              "arg": "longitude",
+              "text": "longitude={2.3522}"
+            },
+            " ",
+            {
+              "kind": "attrvalue",
+              "before": "zoom={",
+              "after": "}",
+              "arg": "zoom",
+              "text": "zoom={12}"
+            },
+            ">\n\t<Marker latLng={[",
+            {
+              "kind": "value",
+              "arg": "latitude",
+              "text": "48.8566"
+            },
+            ", ",
+            {
+              "kind": "value",
+              "arg": "longitude",
+              "text": "2.3522"
+            },
+            "]}>\n\t\t<DivIcon options={{ className: ",
+            {
+              "kind": "value",
+              "arg": "className",
+              "text": "''"
+            },
+            " }}>\n\t\t\t<span\n\t\t\t\tstyle=\"display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #d33; color: white; font-weight: bold;\"\n\t\t\t>\n\t\t\t\t",
+            {
+              "kind": "fragment",
+              "before": "{",
+              "after": "}",
+              "arg": "html",
+              "text": "42"
+            },
+            "\n\t\t\t</span>\n\t\t</DivIcon>\n\t</Marker>\n</MapCanvas>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
