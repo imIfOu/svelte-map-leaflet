@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Dt as t,Et as n,Ft as r,Jt as i,Mt as a,Qt as o,U as s,Wt as c,Yt as l,_t as u,kt as d,n as f,r as p,yt as m}from"./iframe-CUuiTefq.js";import{et as h,n as g,p as _,t as v}from"./create-runtime-stories-CqQIgjDR.js";import{n as y,t as b}from"./MapCanvas-BGvElJo6.js";function x(e,t){l(t,!0);var n=w(),s=d(n);C(s,{name:`Default`,template:(e,t=o)=>{b(e,{mapOptions:{zoomControl:!1},children:(e,n)=>{{let n=c(()=>({zoomInText:t().zoomInText,zoomOutText:t().zoomOutText}));h(e,{get position(){return t().position},get options(){return r(n)}})}},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas mapOptions={{ zoomControl: false }}>
+	<Zoom
+		position={args.position}
+		options={{ zoomInText: args.zoomInText, zoomOutText: args.zoomOutText }}
+	/>
+</MapCanvas>`}}});var f=a(s,2);C(f,{name:`Bottom Right`,args:{position:`bottomright`},template:(e,t=o)=>{b(e,{mapOptions:{zoomControl:!1},children:(e,n)=>{{let n=c(()=>({zoomInText:t().zoomInText,zoomOutText:t().zoomOutText}));h(e,{get position(){return t().position},get options(){return r(n)}})}},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas mapOptions={{ zoomControl: false }}>
+	<Zoom
+		position={args.position}
+		options={{ zoomInText: args.zoomInText, zoomOutText: args.zoomOutText }}
+	/>
+</MapCanvas>`}}}),u(e,n),i()}var S,C,w,T,E,D,O;function k(){return(k=e((()=>{t(),n(),f(),_(),y(),s(),g(),S=p.meta({title:`Zoom`,component:h,tags:[`autodocs`],parameters:{layout:`fullscreen`},argTypes:{position:{control:{type:`select`},options:[`topleft`,`topright`,`bottomleft`,`bottomright`]},zoomInText:{control:`text`},zoomOutText:{control:`text`}},args:{position:`topleft`,zoomInText:`+`,zoomOutText:`−`}}),{Story:C}=S,w=m(`<!> <!>`,1),T=v(x,S.input),E=[`Default`,`BottomRight`],D=S.story({name:`Default`,...T.Default,tags:[`svelte-csf-v5`]}),O=S.story({name:`Bottom Right`,...T.BottomRight,tags:[`svelte-csf-v5`]})})))()}k();export{O as BottomRight,D as Default,E as __namedExportsOrder};

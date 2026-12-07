@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{H as t,V as n,an as r,in as i,rn as a}from"./iframe-CUuiTefq.js";var o;function s(){return(s=e((()=>{n(),i(),o=(0,a(t(),1).default)(2)(async(e,t)=>e===!1?t:r(t))})))()}s();export{o as formatter};

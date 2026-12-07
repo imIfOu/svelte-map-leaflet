@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Dt as t,Et as n,Ft as r,Jt as i,Qt as a,Rt as o,St as s,U as c,Yt as l,_t as u,en as d,ht as f,kt as p,n as m,r as h,rt as g,vt as _}from"./iframe-CUuiTefq.js";import{A as v,O as y,R as b,f as x,l as S,n as C,p as w,t as T}from"./create-runtime-stories-CqQIgjDR.js";import{n as E,t as D}from"./MapCanvas-BGvElJo6.js";function O(e,t){l(t,!0),A(e,{name:`Paris Landmarks`,template:(e,t=a)=>{D(e,{get zoom(){return t().zoom},children:(e,n)=>{b(e,{get zIndex(){return t().zIndex},children:(e,t)=>{var n=_(),i=p(n);g(i,17,()=>S,e=>e.name,(e,t)=>{v(e,{get latLng(){return r(t).latLng},children:(e,n)=>{y(e,{children:(e,n)=>{d();var i=s();o(()=>f(i,r(t).name)),u(e,i)},$$slots:{default:!0}})},$$slots:{default:!0}})}),u(e,n)},$$slots:{default:!0}})},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas zoom={args.zoom}>
+	<LayerGroup zIndex={args.zIndex}>
+		{#each PARIS_SPOTS as spot (spot.name)}
+			<Marker latLng={spot.latLng}>
+				<Popup>{spot.name}</Popup>
+			</Marker>
+		{/each}
+	</LayerGroup>
+</MapCanvas>`}}}),i()}var k,A,j,M,N;function P(){return(P=e((()=>{t(),n(),m(),w(),E(),x(),c(),C(),k=h.meta({title:`LayerGroup`,component:b,tags:[`autodocs`],parameters:{layout:`fullscreen`},argTypes:{zoom:{control:{type:`range`,min:1,max:18,step:1}},zIndex:{control:{type:`range`,min:1,max:10,step:1}}},args:{zoom:12,zIndex:1}}),{Story:A}=k,j=T(O,k.input),M=[`ParisLandmarks`],N=k.story({name:`Paris Landmarks`,...j.ParisLandmarks,tags:[`svelte-csf-v5`]})})))()}P();export{N as ParisLandmarks,M as __namedExportsOrder};

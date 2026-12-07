@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Dt as t,Et as n,Ft as r,Jt as i,Mt as a,Qt as o,U as s,Wt as c,Yt as l,_t as u,kt as d,n as f,r as p,yt as m}from"./iframe-CUuiTefq.js";import{g as h,n as g,p as _,t as v}from"./create-runtime-stories-CqQIgjDR.js";import{n as y,t as b}from"./MapCanvas-BGvElJo6.js";function x(e,t){l(t,!0);var n=T(),s=d(n);w(s,{name:`Paris Walk`,template:(e,t=o)=>{b(e,{latitude:48.8566,longitude:2.3522,get zoom(){return t().zoom},children:(e,n)=>{{let n=c(()=>({color:t().color,weight:t().weight,dashArray:t().dashArray||void 0}));h(e,{get latLngs(){return S},get style(){return r(n)}})}},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas latitude={48.8566} longitude={2.3522} zoom={args.zoom}>
+	<Polyline
+		latLngs={ROUTE}
+		style={{ color: args.color, weight: args.weight, dashArray: args.dashArray || undefined }}
+	/>
+</MapCanvas>`}}});var f=a(s,2);w(f,{name:`Dashed`,args:{dashArray:`10 8`},template:(e,t=o)=>{b(e,{latitude:48.8566,longitude:2.3522,get zoom(){return t().zoom},children:(e,n)=>{{let n=c(()=>({color:t().color,weight:t().weight,dashArray:t().dashArray||void 0}));h(e,{get latLngs(){return S},get style(){return r(n)}})}},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas latitude={48.8566} longitude={2.3522} zoom={args.zoom}>
+	<Polyline
+		latLngs={ROUTE}
+		style={{ color: args.color, weight: args.weight, dashArray: args.dashArray || undefined }}
+	/>
+</MapCanvas>`}}}),u(e,n),i()}var S,C,w,T,E,D,O,k;function A(){return(A=e((()=>{t(),n(),f(),_(),y(),s(),g(),S=[[48.8584,2.2945],[48.8606,2.3376],[48.853,2.3499],[48.8867,2.3431]],C=p.meta({title:`Polyline`,component:h,tags:[`autodocs`],parameters:{layout:`fullscreen`},argTypes:{zoom:{control:{type:`range`,min:1,max:18,step:1}},color:{control:`color`},weight:{control:{type:`range`,min:1,max:10,step:1}},dashArray:{control:`text`}},args:{zoom:12,color:`#e33`,weight:4,dashArray:``}}),{Story:w}=C,T=m(`<!> <!>`,1),E=v(x,C.input),D=[`ParisWalk`,`Dashed`],O=C.story({name:`Paris Walk`,...E.ParisWalk,tags:[`svelte-csf-v5`]}),k=C.story({name:`Dashed`,...E.Dashed,tags:[`svelte-csf-v5`]})})))()}A();export{k as Dashed,O as ParisWalk,D as __namedExportsOrder};

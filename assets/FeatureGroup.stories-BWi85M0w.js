@@ -1,0 +1,8 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Dt as t,Et as n,Ft as r,Jt as i,Mt as a,Qt as o,U as s,Wt as c,Yt as l,_t as u,kt as d,n as f,r as p,rt as m,yt as h}from"./iframe-CUuiTefq.js";import{A as g,H as _,b as v,f as y,l as b,n as x,p as S,t as C}from"./create-runtime-stories-CqQIgjDR.js";import{n as w,t as T}from"./MapCanvas-BGvElJo6.js";function E(e,t){l(t,!0),O(e,{name:`Markers and Circle`,template:(e,t=o)=>{T(e,{get zoom(){return t().zoom},children:(e,n)=>{{let n=c(()=>({color:t().color}));_(e,{get style(){return r(n)},children:(e,t)=>{var n=k(),i=d(n);m(i,17,()=>b,e=>e.name,(e,t)=>{g(e,{get latLng(){return r(t).latLng}})});var o=a(i,2);v(o,{latLng:[48.8566,2.3522],radius:800}),u(e,n)},$$slots:{default:!0}})}},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas zoom={args.zoom}>
+	<FeatureGroup style={{ color: args.color }}>
+		{#each PARIS_SPOTS as spot (spot.name)}
+			<Marker latLng={spot.latLng} />
+		{/each}
+		<Circle latLng={[48.8566, 2.3522]} radius={800} />
+	</FeatureGroup>
+</MapCanvas>`}}}),i()}var D,O,k,A,j,M;function N(){return(N=e((()=>{t(),n(),f(),S(),w(),y(),s(),x(),D=p.meta({title:`FeatureGroup`,component:_,tags:[`autodocs`],parameters:{layout:`fullscreen`},argTypes:{zoom:{control:{type:`range`,min:1,max:18,step:1}},color:{control:`color`}},args:{zoom:12,color:`#3388ff`}}),{Story:O}=D,k=h(`<!> <!>`,1),A=C(E,D.input),j=[`MarkersAndCircle`],M=D.story({name:`Markers and Circle`,...A.MarkersAndCircle,tags:[`svelte-csf-v5`]})})))()}N();export{M as MarkersAndCircle,j as __namedExportsOrder};

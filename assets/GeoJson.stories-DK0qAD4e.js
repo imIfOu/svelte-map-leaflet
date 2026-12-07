@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Dt as t,Et as n,Ft as r,Jt as i,Mt as a,Qt as o,U as s,Wt as c,Yt as l,_t as u,kt as d,n as f,r as p,yt as m}from"./iframe-CUuiTefq.js";import{B as h,c as g,f as _,n as v,p as y,t as b}from"./create-runtime-stories-CqQIgjDR.js";import{n as x,t as S}from"./MapCanvas-BGvElJo6.js";function C(e,t){l(t,!0);var n=D(),s=d(n);E(s,{name:`Paris Landmarks`,template:(e,t=o)=>{S(e,{get zoom(){return t().zoom},children:(e,n)=>{{let n=c(()=>t().showPolygon?g:w),i=c(()=>({color:t().color}));h(e,{get data(){return r(n)},get style(){return r(i)}})}},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas zoom={args.zoom}>
+	<GeoJson
+		data={args.showPolygon ? PARIS_GEOJSON : POINTS_ONLY}
+		style={{ color: args.color }}
+	/>
+</MapCanvas>`}}});var f=a(s,2);E(f,{name:`Points Only`,args:{showPolygon:!1},template:(e,t=o)=>{S(e,{get zoom(){return t().zoom},children:(e,n)=>{{let n=c(()=>t().showPolygon?g:w),i=c(()=>({color:t().color}));h(e,{get data(){return r(n)},get style(){return r(i)}})}},$$slots:{default:!0}})},$$slots:{template:!0},parameters:{__svelteCsf:{rawCode:`<MapCanvas zoom={args.zoom}>
+	<GeoJson
+		data={args.showPolygon ? PARIS_GEOJSON : POINTS_ONLY}
+		style={{ color: args.color }}
+	/>
+</MapCanvas>`}}}),u(e,n),i()}var w,T,E,D,O,k,A,j;function M(){return(M=e((()=>{t(),n(),f(),y(),x(),_(),s(),v(),w={type:`FeatureCollection`,features:g.features.filter(e=>e.geometry.type===`Point`)},T=p.meta({title:`GeoJson`,component:h,tags:[`autodocs`],parameters:{layout:`fullscreen`},argTypes:{zoom:{control:{type:`range`,min:1,max:18,step:1}},showPolygon:{control:`boolean`},color:{control:`color`}},args:{zoom:12,showPolygon:!0,color:`#3388ff`}}),{Story:E}=T,D=m(`<!> <!>`,1),O=b(C,T.input),k=[`ParisLandmarks`,`PointsOnly`],A=T.story({name:`Paris Landmarks`,...O.ParisLandmarks,tags:[`svelte-csf-v5`]}),j=T.story({name:`Points Only`,...O.PointsOnly,tags:[`svelte-csf-v5`]})})))()}M();export{A as ParisLandmarks,j as PointsOnly,k as __namedExportsOrder};
