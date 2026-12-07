@@ -113,13 +113,33 @@ Every component exposes a `getInstance()` method. Use `bind:this` to call it:
 
 ```sh
 npm install
-npm run dev      # demo app with hot reload (http://localhost:5173)
-npm run build    # build the publishable package into dist/
-npm run check    # svelte-check (0 errors, 0 warnings)
-npm test         # unit tests (Vitest + @testing-library/svelte, jsdom)
-npm run test:watch  # unit tests in watch mode
-npm run watch    # rebuild dist/ on every change to src/
+npm run storybook       # component stories with hot reload (http://localhost:6006)
+npm run build-storybook # static Storybook build into storybook-static/
+npm run build           # build the publishable package into dist/
+npm run check           # svelte-check (0 errors, 0 warnings)
+npm test                # unit tests (Vitest + @testing-library/svelte, jsdom)
+npm run test:watch      # unit tests in watch mode
+npm run watch           # rebuild dist/ on every change to src/
 ```
+
+## Storybook
+
+Stories live in `src/stories/` (Svelte CSF, Storybook 11, `@storybook/svelte-vite`).
+Every component has stories with controls for its main props — centre, zoom,
+tile provider, colours, radii, positions — plus generic views in
+`Views` (basic map, markers with popups, layers control, vectors, GeoJSON,
+and an interactive map where clicking adds markers).
+
+Shared helpers: `MapCanvas.svelte` (a map with a tile layer, used by most
+stories) and `data.js` (Paris sample data, tile providers, GeoJSON sample).
+Leaflet's CSS is imported in `.storybook/preview.js`, and stories import the
+library by its package name (`svelte-map-leaflet`), resolved to `src/` by an
+alias in `vite.config.js` / `.storybook/main.js`, so changes to `src/` are
+reflected immediately with HMR. The static build (`storybook-static/`) is
+git-ignored. It is deployed to GitHub Pages at
+https://imifou.github.io/svelte-map-leaflet/ by the
+`Deploy Storybook to GitHub Pages` workflow (`.github/workflows/deploy-storybook.yml`),
+which runs on every push to `master` and can also be run manually.
 
 ## Testing
 
@@ -150,7 +170,8 @@ used outside a `Marker`.
 - **Leaflet and Svelte are peer dependencies.** They are installed automatically by npm, but projects
   must use Leaflet `^1.9.4` and Svelte `^5.0.0`.
 - **Build tooling changed.** Rollup 2 and the deprecated `rollup-plugin-*` packages are replaced by
-  [`svelte-package`](https://svelte.dev/docs/kit/packaging) (build) and Vite (demo app). The published
+  [`svelte-package`](https://svelte.dev/docs/kit/packaging) (build) and Vite, with Storybook 11
+  (`@storybook/svelte-vite`) replacing the former Vite demo app. The published
   package now ships `dist/` with per-component `.svelte` files and generated `.d.ts` declarations.
   The UMD bundle (`dist/index.js` as UMD) is gone; the package is ESM-only.
 - **`Circle` with `marker={true}` now renders a `circleMarker`.** In 0.5.0 the logic was inverted

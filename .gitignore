@@ -3,4 +3,6 @@
 .DS_Store
 .idea
 .svelte-kit/
-/demo/dist/
+
+*storybook.log
+storybook-static
