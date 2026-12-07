@@ -1,30 +1,38 @@
 <script>
-    import L from 'leaflet';
-    import {onDestroy, onMount} from 'svelte';
-    import {Layer} from "../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Layer } from '../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let url;
-    export let opacity = 1;
-    export let zIndex = 1;
-    export let wms = false;
-    export let options = {};
-    export const getInstance = () => leafletTileLayer;
+	let { name, events = {}, url, opacity = 1, zIndex = 1, wms = false, options = {} } = $props();
 
-    let leafletTileLayer;
+	let leafletTileLayer = $state();
 
-    const layerComponent = new Layer(name, events, () => wms ? L.tileLayer.wms(url, options) : L.tileLayer(url, options));
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () =>
+		wms ? L.tileLayer.wms(url, options) : L.tileLayer(url, options)
+	);
 
-    onMount(()=> {
-        leafletTileLayer = layerComponent.mountLayer()
-    });
+	onMount(() => {
+		leafletTileLayer = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer()
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletTileLayer && leafletTileLayer.setUrl(url);
-    $: leafletTileLayer && leafletTileLayer.setOpacity(opacity);
-    $: leafletTileLayer && leafletTileLayer.setZIndex(zIndex);
+	$effect(() => {
+		leafletTileLayer?.setUrl(url);
+	});
+
+	$effect(() => {
+		leafletTileLayer?.setOpacity(opacity);
+	});
+
+	$effect(() => {
+		leafletTileLayer?.setZIndex(zIndex);
+	});
+
+	export function getInstance() {
+		return leafletTileLayer;
+	}
 </script>

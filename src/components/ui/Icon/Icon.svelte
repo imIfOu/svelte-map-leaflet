@@ -1,16 +1,21 @@
 <script>
-    import L from 'leaflet';
-    import { getContext } from 'svelte';
+	import L from 'leaflet';
+	import { getContext } from 'svelte';
 
-    export let options = {};
-    export const getInstance = () => leafletIcon;
+	let { options = {} } = $props();
 
-    let leafletIcon;
+	let leafletIcon = $state();
 
-    const getMarker = getContext(L.Marker);
+	const getMarker = getContext(L.Marker);
 
-    $: {
-        leafletIcon = L.icon(options);
-        getMarker().setIcon(leafletIcon);
-    }
+	$effect(() => {
+		const marker = getMarker?.();
+		if (!marker) return;
+		leafletIcon = L.icon(options);
+		marker.setIcon(leafletIcon);
+	});
+
+	export function getInstance() {
+		return leafletIcon;
+	}
 </script>

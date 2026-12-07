@@ -2,3 +2,5 @@
 /dist/
 .DS_Store
 .idea
+.svelte-kit/
+/demo/dist/

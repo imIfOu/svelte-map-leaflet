@@ -1,23 +1,28 @@
 <script>
-    import L from 'leaflet';
-    import {onMount, onDestroy, getContext, setContext} from 'svelte';
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Control } from '../../lib/control.js';
 
-    export let position = 'bottomleft';
-    export let options = {};
-    export const getInstance = () => leafletControlScale;
+	let { position = 'bottomleft', options = {} } = $props();
 
-    let leafletControlScale;
+	let leafletControlScale = $state();
 
-    const getMap = getContext(L.Map);
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const control = new Control(() => L.control.scale(options));
 
-    onMount(()=> {
-        leafletControlScale = L.control.scale(options);
-        leafletControlScale.addTo(getMap());
-    })
+	onMount(() => {
+		leafletControlScale = control.mount();
+	});
 
-    $: leafletControlScale && leafletControlScale.setPosition(position);
+	onDestroy(() => {
+		control.destroy();
+	});
 
-    onDestroy(() => {
-        leafletControlScale.remove();
-    });
+	$effect(() => {
+		control.setPosition(position);
+	});
+
+	export function getInstance() {
+		return leafletControlScale;
+	}
 </script>

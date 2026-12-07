@@ -1,24 +1,28 @@
 <script>
-    import L from 'leaflet';
-    import { getContext } from 'svelte';
+	import L from 'leaflet';
+	import { getContext } from 'svelte';
 
-    export let options = {};
-    export const getInstance = () => leafletDivIcon;
+	let { options = {}, children } = $props();
 
-    let leafletDivIcon;
-    let leafletDivIconContent;
+	let leafletDivIcon = $state();
+	let leafletDivIconContent = $state();
 
-    const getMarker = getContext(L.Marker);
+	const getMarker = getContext(L.Marker);
 
-    $: {
-        options.html = leafletDivIconContent
-        leafletDivIcon = L.divIcon(options);
-        getMarker().setIcon(leafletDivIcon);
-    }
+	$effect(() => {
+		const marker = getMarker?.();
+		if (!marker || !leafletDivIconContent) return;
+		leafletDivIcon = L.divIcon({ ...options, html: leafletDivIconContent });
+		marker.setIcon(leafletDivIcon);
+	});
+
+	export function getInstance() {
+		return leafletDivIcon;
+	}
 </script>
 
 <div style="display: none">
-    <div bind:this={leafletDivIconContent}>
-        <slot/>
-    </div>
+	<div bind:this={leafletDivIconContent}>
+		{@render children?.()}
+	</div>
 </div>

@@ -1,39 +1,47 @@
 <script>
-    import L from 'leaflet';
-    import { onMount, onDestroy } from 'svelte';
-    import { DivOverlay } from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { DivOverlay } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let latLng = [0,0];
-    export let options = {};
-    export const getInstance = () => leafletPopup;
+	let { name, events = {}, latLng = [0, 0], options = {}, children } = $props();
 
-    const layerComponent = new DivOverlay(name,events,
-        () => L.popup(options).setLatLng(latLng),
-        (layer, divOverlay) => layer.bindPopup(divOverlay),
-        (layer, divOverlay) => layer.unbindPopup(divOverlay)
-    );
+	let leafletPopup = $state();
+	let leafletPopupContent = $state();
 
-    let leafletPopup;
-    let leafletPopupContent;
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new DivOverlay(
+		name,
+		events,
+		() => L.popup(options).setLatLng(latLng),
+		(layer, divOverlay) => layer.bindPopup(divOverlay),
+		(layer, divOverlay) => layer.unbindPopup(divOverlay)
+	);
 
-    onMount(()=> {
-        leafletPopup = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletPopup = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletPopup && leafletPopup.setLatLng(latLng);
-    $: leafletPopup && leafletPopup.setContent(leafletPopupContent);
+	$effect(() => {
+		leafletPopup?.setLatLng(latLng);
+	});
+
+	$effect(() => {
+		leafletPopup?.setContent(leafletPopupContent);
+	});
+
+	export function getInstance() {
+		return leafletPopup;
+	}
 </script>
 
 <div style="display: none">
-    {#if leafletPopup }
-        <div bind:this={leafletPopupContent}>
-            <slot></slot>
-        </div>
-    {/if}
+	{#if leafletPopup}
+		<div bind:this={leafletPopupContent}>
+			{@render children?.()}
+		</div>
+	{/if}
 </div>

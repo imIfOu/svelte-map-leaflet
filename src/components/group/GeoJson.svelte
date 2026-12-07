@@ -1,33 +1,50 @@
 <script>
-    import L from 'leaflet';
-    import {onDestroy, setContext, onMount} from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount, setContext } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let data = [];
-    export let zIndex = 1;
-    export let style = {}
-    export let options = {};
-    export const getInstance = () => leafletGeoJson;
+	let { name, events = {}, data = [], zIndex = 1, style = {}, options = {}, children } = $props();
 
-    const layerComponent = new Layer(name,events, () =>  L.geoJSON(data, options));
+	let leafletGeoJson = $state();
 
-    let leafletGeoJson;
-    setContext(L.LayerGroup, () => leafletGeoJson);
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () => L.geoJSON(data, options));
+	setContext(L.LayerGroup, () => leafletGeoJson);
 
-    onMount(()=> {
-        leafletGeoJson = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletGeoJson = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletGeoJson && leafletGeoJson.setZIndex(zIndex);
-    $: leafletGeoJson && leafletGeoJson.setStyle(style);
+	$effect(() => {
+		leafletGeoJson?.setZIndex(zIndex);
+	});
+
+	$effect(() => {
+		leafletGeoJson?.setStyle(style);
+	});
+
+	// Rebuild the GeoJSON content when `data` changes. The first run is
+	// skipped because the data is already part of the layer at creation.
+	let dataInitialized = false;
+	$effect(() => {
+		if (!dataInitialized) {
+			dataInitialized = true;
+			return;
+		}
+		if (!leafletGeoJson) return;
+		leafletGeoJson.clearLayers();
+		leafletGeoJson.addData(data);
+	});
+
+	export function getInstance() {
+		return leafletGeoJson;
+	}
 </script>
 
-{#if leafletGeoJson }
-    <slot></slot>
+{#if leafletGeoJson}
+	{@render children?.()}
 {/if}

@@ -1,31 +1,36 @@
 <script>
-    import L from 'leaflet';
-    import { onMount, onDestroy } from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let latLngs = [];
-    export let style = {};
-    export let options = {};
-    export const getInstance = () => leafletPolygon;
+	let { name, events = {}, latLngs = [], style = {}, options = {}, children } = $props();
 
-    const layerComponent = new Layer(name, events, () => L.polygon(latLngs, options));
+	let leafletPolygon = $state();
 
-    let leafletPolygon;
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () => L.polygon(latLngs, options));
 
-    onMount(()=> {
-        leafletPolygon = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletPolygon = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletPolygon && leafletPolygon.setLatLngs(latLngs);
-    $: leafletPolygon && leafletPolygon.setStyle(style);
+	$effect(() => {
+		leafletPolygon?.setLatLngs(latLngs);
+	});
+
+	$effect(() => {
+		leafletPolygon?.setStyle(style);
+	});
+
+	export function getInstance() {
+		return leafletPolygon;
+	}
 </script>
 
 {#if leafletPolygon}
-    <slot/>
+	{@render children?.()}
 {/if}

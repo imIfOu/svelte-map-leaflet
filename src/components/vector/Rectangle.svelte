@@ -1,31 +1,36 @@
 <script>
-    import L from 'leaflet';
-    import {onMount, onDestroy } from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let bounds = [];
-    export let style = {};
-    export let options = {};
-    export const getInstance = () => leafletRectangle;
+	let { name, events = {}, bounds = [], style = {}, options = {}, children } = $props();
 
-    const layerComponent = new Layer(name, events, () => L.rectangle(bounds, options));
+	let leafletRectangle = $state();
 
-    let leafletRectangle;
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () => L.rectangle(bounds, options));
 
-    onMount(()=> {
-        leafletRectangle = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletRectangle = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletRectangle && leafletRectangle.setBounds(bounds);
-    $: leafletRectangle && leafletRectangle.setStyle(style);
+	$effect(() => {
+		leafletRectangle?.setBounds(bounds);
+	});
+
+	$effect(() => {
+		leafletRectangle?.setStyle(style);
+	});
+
+	export function getInstance() {
+		return leafletRectangle;
+	}
 </script>
 
 {#if leafletRectangle}
-    <slot/>
+	{@render children?.()}
 {/if}

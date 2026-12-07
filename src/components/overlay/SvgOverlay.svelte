@@ -1,38 +1,45 @@
 <script>
-    import L from 'leaflet';
-    import {onMount, onDestroy } from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let bounds = [];
-    export let zIndex = 1;
-    export let opacity = 1.0;
-    export let svgProps = {};
-    export let options = {};
-    export const getInstance = () => leafletSvgOverlay;
+	let { name, events = {}, bounds = [], zIndex = 1, opacity = 1.0, svgProps = {}, options = {}, children } = $props();
 
-    const layerComponent = new Layer(name,events, () => L.svgOverlay(leafletSvgOverlayContent, bounds, options));
+	let leafletSvgOverlay = $state();
+	let leafletSvgOverlayContent = $state();
 
-    let leafletSvgOverlay;
-    let leafletSvgOverlayContent;
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () =>
+		L.svgOverlay(leafletSvgOverlayContent, bounds, options)
+	);
 
-    onMount(()=> {
-        leafletSvgOverlay = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletSvgOverlay = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletSvgOverlay && leafletSvgOverlay.setBounds(bounds);
-    $: leafletSvgOverlay && leafletSvgOverlay.setZIndex(zIndex);
-    $: leafletSvgOverlay && leafletSvgOverlay.setOpacity(opacity);
+	$effect(() => {
+		leafletSvgOverlay?.setBounds(bounds);
+	});
 
+	$effect(() => {
+		leafletSvgOverlay?.setZIndex(zIndex);
+	});
+
+	$effect(() => {
+		leafletSvgOverlay?.setOpacity(opacity);
+	});
+
+	export function getInstance() {
+		return leafletSvgOverlay;
+	}
 </script>
 
 <div style="display: none">
-    <svg bind:this={leafletSvgOverlayContent} {...svgProps}>
-        <slot></slot>
-    </svg>
+	<svg bind:this={leafletSvgOverlayContent} {...svgProps}>
+		{@render children?.()}
+	</svg>
 </div>
