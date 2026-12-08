@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check published svelte-map-leaflet is installed
+        run: node -e "console.log('published svelte-map-leaflet:', require('./node_modules/svelte-map-leaflet/package.json').version)"
       - run: npm run build-storybook
         env:
           STORYBOOK_USE_PUBLISHED: '1'
