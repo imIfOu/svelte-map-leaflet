@@ -1,28 +1,33 @@
 <script>
-    import L from 'leaflet';
-    import {onDestroy, getContext, setContext, onMount} from 'svelte';
+	import L from 'leaflet';
+	import { onDestroy, onMount, setContext } from 'svelte';
+	import { Control } from '../../lib/control.js';
 
-    export let position = 'topright';
-    export let options = {};
-    export const getInstance = () => leafletControlLayers;
+	let { position = 'topright', options = {}, children } = $props();
 
-    let leafletControlLayers;
+	let leafletControlLayers = $state();
 
-    const getMap = getContext(L.Map);
-    setContext(L.Control.Layers, () => leafletControlLayers);
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const control = new Control(() => L.control.layers({}, {}, options));
+	setContext(L.Control.Layers, () => leafletControlLayers);
 
-    onMount(()=> {
-        leafletControlLayers = L.control.layers({}, {}, options);
-        leafletControlLayers.addTo(getMap());
-    });
+	onMount(() => {
+		leafletControlLayers = control.mount();
+	});
 
-    $: leafletControlLayers && leafletControlLayers.setPosition(position);
+	onDestroy(() => {
+		control.destroy();
+	});
 
-    onDestroy(() => {
-        leafletControlLayers.remove();
-    });
+	$effect(() => {
+		control.setPosition(position);
+	});
+
+	export function getInstance() {
+		return leafletControlLayers;
+	}
 </script>
 
-{#if leafletControlLayers }
-    <slot></slot>
+{#if leafletControlLayers}
+	{@render children?.()}
 {/if}

@@ -1,34 +1,53 @@
 <script>
-    import L from 'leaflet';
-    import { onMount, onDestroy } from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let latLng = [0,0];
-    export let radius = 10;
-    export let style = {};
-    export let options = {};
-    export let marker = false;
-    export const getInstance = () => leafletCircle;
+	let {
+		name,
+		events = {},
+		latLng = [0, 0],
+		radius = 10,
+		style = {},
+		options = {},
+		marker = false,
+		children
+	} = $props();
 
-    const layerComponent = new Layer(name, events, () => marker ? L.circle(latLng,options) : L.circleMarker(latLng,options));
+	let leafletCircle = $state();
 
-    let leafletCircle;
+	// `marker` renders a circle marker (fixed pixel radius) instead of a
+	// geographic circle. This was inverted in 0.5.0 and is fixed here.
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () =>
+		marker ? L.circleMarker(latLng, options) : L.circle(latLng, options)
+	);
 
-    onMount(()=> {
-        leafletCircle = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletCircle = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletCircle && leafletCircle.setLatLng(latLng);
-    $: leafletCircle && leafletCircle.setRadius(radius);
-    $: leafletCircle && leafletCircle.setStyle(style);
+	$effect(() => {
+		leafletCircle?.setLatLng(latLng);
+	});
+
+	$effect(() => {
+		leafletCircle?.setRadius(radius);
+	});
+
+	$effect(() => {
+		leafletCircle?.setStyle(style);
+	});
+
+	export function getInstance() {
+		return leafletCircle;
+	}
 </script>
 
 {#if leafletCircle}
-    <slot/>
+	{@render children?.()}
 {/if}

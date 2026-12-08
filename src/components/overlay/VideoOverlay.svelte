@@ -1,32 +1,40 @@
 <script>
-    import L from 'leaflet';
-    import {onMount, onDestroy } from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let url;
-    export let bounds = [];
-    export let zIndex = 1;
-    export let opacity = 1.0;
-    export let options = {};
-    export const getInstance = () => leafletVideoOverlay;
+	let { name, events = {}, url, bounds = [], zIndex = 1, opacity = 1.0, options = {} } = $props();
 
-    const layerComponent = new Layer(name,events, () => L.videoOverlay(url, bounds, options));
+	let leafletVideoOverlay = $state();
 
-    let leafletVideoOverlay;
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () => L.videoOverlay(url, bounds, options));
 
-    onMount(()=> {
-        leafletVideoOverlay = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletVideoOverlay = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletVideoOverlay && leafletVideoOverlay.setUrl(url);
-    $: leafletVideoOverlay && leafletVideoOverlay.setBounds(bounds);
-    $: leafletVideoOverlay && leafletVideoOverlay.setZIndex(zIndex);
-    $: leafletVideoOverlay && leafletVideoOverlay.setOpacity(opacity);
+	$effect(() => {
+		leafletVideoOverlay?.setUrl(url);
+	});
 
+	$effect(() => {
+		leafletVideoOverlay?.setBounds(bounds);
+	});
+
+	$effect(() => {
+		leafletVideoOverlay?.setZIndex(zIndex);
+	});
+
+	$effect(() => {
+		leafletVideoOverlay?.setOpacity(opacity);
+	});
+
+	export function getInstance() {
+		return leafletVideoOverlay;
+	}
 </script>

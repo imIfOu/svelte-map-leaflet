@@ -1,16 +1,25 @@
 <script>
-    import L from 'leaflet';
-    import { getContext } from 'svelte';
+	import L from 'leaflet';
+	import { getContext } from 'svelte';
 
-    export let options = {};
-    export const getInstance = () => leafletIcon;
+	let { options = {} } = $props();
 
-    let leafletIcon;
+	let leafletIcon = $state();
 
-    const getMarker = getContext(L.Marker);
+	const getMarker = getContext(L.Marker);
 
-    $: {
-        leafletIcon = L.icon(options);
-        getMarker().setIcon(leafletIcon);
-    }
+	$effect(() => {
+		const marker = getMarker?.();
+		if (!marker) return;
+		// Use a local variable: assigning to `leafletIcon` and then reading
+		// it in the same effect would make the effect subscribe to itself
+		// and loop (effect_update_depth_exceeded).
+		const icon = L.icon(options);
+		leafletIcon = icon;
+		marker.setIcon(icon);
+	});
+
+	export function getInstance() {
+		return leafletIcon;
+	}
 </script>

@@ -1,40 +1,47 @@
 <script>
-    import L from 'leaflet';
-    import {onMount, onDestroy } from 'svelte';
-    import { DivOverlay } from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { DivOverlay } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let latLng = [0,0];
-    export let options = {};
-    export const getInstance = () => leafletToolTip;
+	let { name, events = {}, latLng = [0, 0], options = {}, children } = $props();
 
-    const layerComponent = new DivOverlay(name,events,
-        () => L.tooltip(options).setLatLng(latLng),
-        (layer, divOverlay) => layer.bindTooltip(divOverlay),
-        (layer, divOverlay) => layer.unbindTooltip(divOverlay)
-    );
+	let leafletToolTip = $state();
+	let leafletToolTipContent = $state();
 
-    let leafletToolTip;
-    let leafletToolTipContent;
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new DivOverlay(
+		name,
+		events,
+		() => L.tooltip(options).setLatLng(latLng),
+		(layer, divOverlay) => layer.bindTooltip(divOverlay),
+		(layer, divOverlay) => layer.unbindTooltip(divOverlay)
+	);
 
-    onMount(()=> {
-        leafletToolTip = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletToolTip = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletToolTip && leafletToolTip.setLatLng(latLng);
-    $: leafletToolTip && leafletToolTip.setContent(leafletToolTipContent);
+	$effect(() => {
+		leafletToolTip?.setLatLng(latLng);
+	});
 
+	$effect(() => {
+		leafletToolTip?.setContent(leafletToolTipContent);
+	});
+
+	export function getInstance() {
+		return leafletToolTip;
+	}
 </script>
 
 <div style="display: none">
-    {#if leafletToolTip }
-        <div bind:this={leafletToolTipContent}>
-            <slot></slot>
-        </div>
-    {/if}
+	{#if leafletToolTip}
+		<div bind:this={leafletToolTipContent}>
+			{@render children?.()}
+		</div>
+	{/if}
 </div>

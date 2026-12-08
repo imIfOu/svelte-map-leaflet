@@ -1,30 +1,33 @@
 <script>
-    import L from 'leaflet';
-    import {onDestroy, setContext, onMount} from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount, setContext } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let zIndex = 1;
-    export let options = {};
-    export const getInstance = () => leafletLayerGroup;
+	let { name, events = {}, zIndex = 1, options = {}, children } = $props();
 
-    const layerComponent = new Layer(name,events, () =>  L.layerGroup([], options));
+	let leafletLayerGroup = $state();
 
-    let leafletLayerGroup;
-    setContext(L.LayerGroup, () => leafletLayerGroup);
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () => L.layerGroup([], options));
+	setContext(L.LayerGroup, () => leafletLayerGroup);
 
-    onMount(()=> {
-        leafletLayerGroup = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletLayerGroup = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletLayerGroup && leafletLayerGroup.setZIndex(zIndex);
+	$effect(() => {
+		leafletLayerGroup?.setZIndex(zIndex);
+	});
+
+	export function getInstance() {
+		return leafletLayerGroup;
+	}
 </script>
 
-{#if leafletLayerGroup }
-    <slot></slot>
+{#if leafletLayerGroup}
+	{@render children?.()}
 {/if}

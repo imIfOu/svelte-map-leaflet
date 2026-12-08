@@ -1,24 +1,32 @@
 <script>
-    import L from 'leaflet';
-    import { getContext } from 'svelte';
+	import L from 'leaflet';
+	import { getContext } from 'svelte';
 
-    export let options = {};
-    export const getInstance = () => leafletDivIcon;
+	let { options = {}, children } = $props();
 
-    let leafletDivIcon;
-    let leafletDivIconContent;
+	let leafletDivIcon = $state();
+	let leafletDivIconContent = $state();
 
-    const getMarker = getContext(L.Marker);
+	const getMarker = getContext(L.Marker);
 
-    $: {
-        options.html = leafletDivIconContent
-        leafletDivIcon = L.divIcon(options);
-        getMarker().setIcon(leafletDivIcon);
-    }
+	$effect(() => {
+		const marker = getMarker?.();
+		if (!marker || !leafletDivIconContent) return;
+		// Use a local variable: assigning to `leafletDivIcon` and then
+		// reading it in the same effect would make the effect subscribe to
+		// itself and loop (effect_update_depth_exceeded).
+		const divIcon = L.divIcon({ ...options, html: leafletDivIconContent });
+		leafletDivIcon = divIcon;
+		marker.setIcon(divIcon);
+	});
+
+	export function getInstance() {
+		return leafletDivIcon;
+	}
 </script>
 
 <div style="display: none">
-    <div bind:this={leafletDivIconContent}>
-        <slot/>
-    </div>
+	<div bind:this={leafletDivIconContent}>
+		{@render children?.()}
+	</div>
 </div>

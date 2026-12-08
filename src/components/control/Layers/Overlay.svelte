@@ -1,16 +1,19 @@
 <script>
-    import L from 'leaflet';
-    import {getContext, setContext} from 'svelte';
+	import L from 'leaflet';
+	import { getContext, setContext } from 'svelte';
 
-    const getControlLayers = getContext(L.Control.Layers)
+	let { children } = $props();
 
-    setContext('Overlay', {
-        addLayer: (name, layer) => getControlLayers().addOverlay(name, layer),
-        removeLayer: (layer) => getControlLayers().removeLayer(layer)
-    });
+	const getControlLayers = getContext(L.Control.Layers);
 
+	// Leaflet's signature is addOverlay(layer, name); the Layer helper
+	// calls addLayer(layer, name), so the arguments must stay in that order.
+	setContext('Overlay', {
+		addLayer: (layer, name) => getControlLayers?.()?.addOverlay(layer, name),
+		removeLayer: (layer) => getControlLayers?.()?.removeLayer(layer)
+	});
 </script>
 
-{#if getControlLayers() }
-    <slot></slot>
+{#if getControlLayers?.()}
+	{@render children?.()}
 {/if}

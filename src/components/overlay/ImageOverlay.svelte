@@ -1,32 +1,40 @@
 <script>
-    import L from 'leaflet';
-    import {onMount, onDestroy } from 'svelte';
-    import {Layer} from "../../lib/layer.js";
+	import L from 'leaflet';
+	import { onDestroy, onMount } from 'svelte';
+	import { Layer } from '../../lib/layer.js';
 
-    export let name;
-    export let events = [];
-    export let url;
-    export let bounds = [];
-    export let zIndex = 1;
-    export let opacity = 1.0;
-    export let options = {};
-    export const getInstance = () => leafletImageOverlay;
+	let { name, events = {}, url, bounds = [], zIndex = 1, opacity = 1.0, options = {} } = $props();
 
-    const layerComponent = new Layer(name,events, () => L.imageOverlay(url, bounds, options));
+	let leafletImageOverlay = $state();
 
-    let leafletImageOverlay;
+	// svelte-ignore state_referenced_locally -- layers/controls are built once from the initial props; later changes go through Leaflet setters in $effect blocks
+	const layerComponent = new Layer(name, events, () => L.imageOverlay(url, bounds, options));
 
-    onMount(()=> {
-        leafletImageOverlay = layerComponent.mountLayer();
-    });
+	onMount(() => {
+		leafletImageOverlay = layerComponent.mountLayer();
+	});
 
-    onDestroy(() => {
-        layerComponent.destroyLayer();
-    });
+	onDestroy(() => {
+		layerComponent.destroyLayer();
+	});
 
-    $: leafletImageOverlay && leafletImageOverlay.setUrl(url);
-    $: leafletImageOverlay && leafletImageOverlay.setBounds(bounds);
-    $: leafletImageOverlay && leafletImageOverlay.setZIndex(zIndex);
-    $: leafletImageOverlay && leafletImageOverlay.setOpacity(opacity);
+	$effect(() => {
+		leafletImageOverlay?.setUrl(url);
+	});
 
+	$effect(() => {
+		leafletImageOverlay?.setBounds(bounds);
+	});
+
+	$effect(() => {
+		leafletImageOverlay?.setZIndex(zIndex);
+	});
+
+	$effect(() => {
+		leafletImageOverlay?.setOpacity(opacity);
+	});
+
+	export function getInstance() {
+		return leafletImageOverlay;
+	}
 </script>
